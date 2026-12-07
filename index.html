@@ -1,0 +1,3108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endless Voice &amp; Soundboard</title>
+  <link rel="stylesheet" href="assets/fa/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Looping background video (default) -->
+  <video id="bgVideo" class="bg-video" src="backvid.mp4" autoplay loop muted playsinline></video>
+  <!-- Custom background (Panel Settings) — image/gif OR video, overlays the default -->
+  <img id="customBgImg" class="bg-video custom-bg hidden" alt="" />
+  <video id="customBgVid" class="bg-video custom-bg hidden" autoplay loop muted playsinline></video>
+
+  <!-- Animated neon bubble background -->
+  <canvas id="bubbleCanvas"></canvas>
+
+  <!-- Custom titlebar -->
+  <div class="titlebar">
+    <div class="titlebar-drag"></div>
+    <!-- Share whole-PC audio (YouTube/SoundCloud/anything) out the virtual cable -->
+    <div class="tb-share" id="tbShare" title="Share everything playing on your PC — YouTube, SoundCloud, games, any site — through the virtual cable so your friends hear it too. No downloading or converting.">
+      <span class="tb-share-label">Let Others Hear My Entire PC Audio</span>
+      <label class="tb-switch">
+        <input type="checkbox" id="pcAudioShare" />
+        <span class="tb-switch-track"><span class="tb-switch-thumb"></span></span>
+      </label>
+    </div>
+    <div class="titlebar-controls">
+      <button class="tb-btn minimize" id="btnMin" title="Minimize">&#x2212;</button>
+      <button class="tb-btn maximize" id="btnMax" title="Maximize">&#x25A1;</button>
+      <button class="tb-btn close"    id="btnClose" title="Close">&#x2715;</button>
+    </div>
+  </div>
+
+  <!-- App body: sidebar + main -->
+  <div class="app-shell">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="icon.png" width="26" height="26" alt="Endless" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Endless <span class="accent">Voice</span> &amp; <span class="accent">Video</span></span>
+          <span class="brand-sub">Audio &amp; Video Editor</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-item active" data-tab="voicemods">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+          <span class="nav-label">Voice Mods</span>
+        </button>
+
+        <button class="nav-item" data-tab="soundboard">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span class="nav-label">Soundboard</span>
+        </button>
+
+        <button class="nav-item" data-tab="musicboard">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span class="nav-label">Musicboard</span>
+        </button>
+
+        <button class="nav-item" data-tab="extratrolls">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/>
+          </svg>
+          <span class="nav-label">Xbox/PC Trolling</span>
+        </button>
+
+        <button class="nav-item" data-tab="ytmp3">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span class="nav-label">YT Mp3 Convert</span>
+        </button>
+        <button class="nav-item" data-tab="webaudio">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+          </svg>
+          <span class="nav-label">Web Audio</span>
+        </button>
+
+        <button class="nav-item" data-tab="musicvideo">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="14" rx="2"/>
+            <polygon points="10 8 15 11 10 14" fill="currentColor" stroke="none"/>
+            <path d="M6 21h12"/>
+          </svg>
+          <span class="nav-label">Video Editor</span>
+        </button>
+
+        <button class="nav-item" data-tab="musiceditor">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span class="nav-label">Music Editor</span>
+        </button>
+
+        <button class="nav-item" data-tab="ttsai">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <path d="M8 9h8M8 13h5"/>
+          </svg>
+          <span class="nav-label">Text To Speech AI</span>
+        </button>
+
+        <button class="nav-item" data-tab="remixer">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>
+          </svg>
+          <span class="nav-label">Music Remixer</span>
+        </button>
+
+        <button class="nav-item" data-tab="photo">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <span class="nav-label">Photo Editor</span>
+        </button>
+
+        <button class="nav-item" data-tab="recording">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="14" rx="2"/><circle cx="12" cy="11" r="3.2"/>
+          </svg>
+          <span class="nav-label">Recording</span>
+        </button>
+        <button class="nav-item" data-tab="promptimage">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/>
+          </svg>
+          <span class="nav-label">Prompt To Image</span>
+        </button>
+        <button class="nav-item" data-tab="endlessdesk">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5"/>
+          </svg>
+          <span class="nav-label">Endless Desk</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <span class="nav-bolt" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/></svg>
+          </span>
+          <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <!-- Jarvis hologram assistant — lives in the sidebar dead-space -->
+      <div class="side-jarvis" id="sideJarvis">
+        <button class="jarvis-orb" id="jarvisOrb" title="Ask Endless Assistant" aria-label="Endless Assistant">
+          <canvas class="jarvis-canvas" id="jarvisCanvas" width="150" height="150"></canvas>
+        </button>
+        <span class="jarvis-label" id="jarvisLabel">J.A.R.V.I.S</span>
+      </div>
+
+      <div class="side-online hidden" id="sideOnline">
+        <span class="online-dot"></span>
+        <span class="online-num" id="onlineNum">—</span>
+        <span class="online-lbl">online</span>
+      </div>
+
+      <!-- signed-in user panel -->
+      <div class="side-user hidden" id="sideUser">
+        <span class="side-pfp" id="sidePfp">?</span>
+        <div class="side-user-txt">
+          <span class="side-uname" id="sideUname">—</span>
+          <span class="side-plan" id="sidePlan">Free</span>
+        </div>
+      </div>
+
+      <!-- social buttons -->
+      <div class="side-social">
+        <button class="social-btn" id="socialInsta" title="Instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button class="social-btn" id="socialDiscord" title="Discord" aria-label="Discord">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M19.5 5.5A16 16 0 0 0 15.4 4l-.3.5a12 12 0 0 1 3.7 1.2 11.6 11.6 0 0 0-9.6 0A12 12 0 0 1 13 4.5L12.6 4A16 16 0 0 0 8.5 5.5C5.7 9.6 4.9 13.6 5.3 17.6a16 16 0 0 0 4.9 2.4l.6-.9a10 10 0 0 1-1.6-.8l.4-.3a11 11 0 0 0 8.8 0l.4.3a10 10 0 0 1-1.6.8l.6.9a16 16 0 0 0 4.9-2.4c.5-4.7-.8-8.7-3.2-12.1ZM9.7 15.3c-.9 0-1.6-.9-1.6-1.9s.7-1.9 1.6-1.9 1.6.9 1.6 1.9-.7 1.9-1.6 1.9Zm4.6 0c-.9 0-1.6-.9-1.6-1.9s.7-1.9 1.6-1.9 1.6.9 1.6 1.9-.7 1.9-1.6 1.9Z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-foot">
+        <span class="foot-dot"></span>
+        <span>Endless Suite</span>
+        <span class="foot-ver">v1.2.0</span>
+      </div>
+    </aside>
+
+    <!-- ── MAIN AREA ── -->
+    <div class="main-area">
+
+  <!-- Routing banner -->
+  <div class="routing-banner routing-warn" id="routingBanner">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span id="routingBannerText">Detecting virtual audio device…</span>
+    <button class="banner-help-btn" id="bannerHelpBtn">How to set up ?</button>
+  </div>
+
+  <!-- Main content -->
+  <main class="content">
+
+    <!-- ── VOICE MODS PAGE ── -->
+    <section class="page active" id="page-voicemods">
+
+      <div class="mov-header page-head">
+        <div class="mov-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+          </svg>
+          Voice Mods
+        </div>
+        <div class="mov-sub">Shape your voice live. Pick an effect, tune it, and it goes straight out the cable.</div>
+      </div>
+
+      <!-- Device row -->
+      <div class="device-bar">
+        <div class="device-group">
+          <label class="device-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            </svg>
+            Input
+          </label>
+          <select id="inputDevice" class="device-select"></select>
+        </div>
+        <div class="device-group">
+          <label class="device-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            Output
+          </label>
+          <select id="outputDevice" class="device-select"></select>
+        </div>
+      </div>
+
+      <!-- Mic level bar -->
+      <div class="level-wrap">
+        <span class="level-lbl">Input Level</span>
+        <div class="level-bar-bg">
+          <div class="level-bar-fill" id="levelFill"></div>
+        </div>
+        <span class="level-db" id="levelDb">-∞</span>
+      </div>
+
+      <!-- Voice mod grid -->
+      <div class="section-title">Voice Effects</div>
+      <div class="mods-grid">
+        <button class="mod-card active-mod" data-mod="none">
+          <div class="mod-icon">🎤</div>
+          <span class="cell-name">Normal</span>
+        </button>
+        <button class="mod-card" data-mod="robot">
+          <div class="mod-icon">🤖</div>
+          <span class="cell-name">Robot</span>
+        </button>
+        <button class="mod-card" data-mod="deep">
+          <div class="mod-icon">👾</div>
+          <span class="cell-name">Deep</span>
+        </button>
+        <button class="mod-card" data-mod="helium">
+          <div class="mod-icon">🎈</div>
+          <span class="cell-name">Helium</span>
+        </button>
+        <button class="mod-card" data-mod="echo">
+          <div class="mod-icon">🔊</div>
+          <span class="cell-name">Echo</span>
+        </button>
+        <button class="mod-card" data-mod="radio">
+          <div class="mod-icon">📻</div>
+          <span class="cell-name">Radio</span>
+        </button>
+        <button class="mod-card" data-mod="reverb">
+          <div class="mod-icon">🌌</div>
+          <span class="cell-name">Reverb</span>
+        </button>
+        <button class="mod-card" data-mod="alien">
+          <div class="mod-icon">👽</div>
+          <span class="cell-name">Alien</span>
+        </button>
+        <button class="mod-card" data-mod="walkie">
+          <div class="mod-icon">📡</div>
+          <span class="cell-name">Alien Walkie Talkie</span>
+        </button>
+        <button class="mod-card" data-mod="egirl">
+          <div class="mod-icon">🎀</div>
+          <span class="cell-name">E-Girl</span>
+        </button>
+        <button class="mod-card" data-mod="chipmunk">
+          <div class="mod-icon">🐿️</div>
+          <span class="cell-name">Chipmunk</span>
+        </button>
+        <button class="mod-card" data-mod="mouse">
+          <div class="mod-icon">🐭</div>
+          <span class="cell-name">Cartoon Mouse</span>
+        </button>
+        <button class="mod-card" data-mod="sponge">
+          <div class="mod-icon">🧽</div>
+          <span class="cell-name">Sea Sponge</span>
+        </button>
+        <button class="mod-card" data-mod="duck">
+          <div class="mod-icon">🦆</div>
+          <span class="cell-name">Quacky Duck</span>
+        </button>
+        <button class="mod-card" data-mod="narrator">
+          <div class="mod-icon">🎙️</div>
+          <span class="cell-name">Storyteller</span>
+        </button>
+        <button class="mod-card" data-mod="giant">
+          <div class="mod-icon">🗿</div>
+          <span class="cell-name">Giant</span>
+        </button>
+        <button class="mod-card" data-mod="demon">
+          <div class="mod-icon">😈</div>
+          <span class="cell-name">Demon</span>
+        </button>
+        <button class="mod-card" data-mod="ghost">
+          <div class="mod-icon">👻</div>
+          <span class="cell-name">Ghost</span>
+        </button>
+        <button class="mod-card" data-mod="phone">
+          <div class="mod-icon">☎️</div>
+          <span class="cell-name">Telephone</span>
+        </button>
+        <button class="mod-card" data-mod="drunk">
+          <div class="mod-icon">🍺</div>
+          <span class="cell-name">Drunk</span>
+        </button>
+        <button class="mod-card" data-mod="stitch">
+          <div class="mod-icon">💙</div>
+          <span class="cell-name">Lil Gremlin</span>
+        </button>
+        <button class="mod-card" data-mod="bear">
+          <div class="mod-icon">🐻</div>
+          <span class="cell-name">Mellow Bear</span>
+        </button>
+        <button class="mod-card" data-mod="tvhost">
+          <div class="mod-icon">📺</div>
+          <span class="cell-name">Announcer</span>
+        </button>
+        <button class="mod-card" data-mod="cave">
+          <div class="mod-icon">🕳️</div>
+          <span class="cell-name">Cave Monster</span>
+        </button>
+      </div>
+
+      <!-- Tuning sliders -->
+      <div class="section-title">Tuning</div>
+      <div class="sliders-row">
+        <div class="slider-wrap">
+          <label class="slider-label">Pitch <span class="slider-val" id="pitchVal">0</span></label>
+          <input type="range" class="styled-range tuning-slider" id="pitchSlider" min="-12" max="12" value="0" step="0.5" />
+        </div>
+        <div class="slider-wrap">
+          <label class="slider-label">Speed <span class="slider-val" id="speedVal">1.0x</span></label>
+          <input type="range" class="styled-range tuning-slider" id="speedSlider" min="0.5" max="2" value="1" step="0.05" />
+        </div>
+        <div class="slider-wrap">
+          <label class="slider-label">Volume <span class="slider-val" id="volumeVal">100%</span></label>
+          <input type="range" class="styled-range tuning-slider" id="volumeSlider" min="0" max="300" value="100" step="1" />
+        </div>
+        <div class="slider-wrap">
+          <label class="slider-label">Echo <span class="slider-val" id="echoVal">0%</span></label>
+          <input type="range" class="styled-range tuning-slider" id="echoSlider" min="0" max="100" value="0" step="1" />
+        </div>
+        <div class="slider-wrap">
+          <label class="slider-label">Fan <span class="slider-val" id="fanVal">0%</span></label>
+          <input type="range" class="styled-range tuning-slider" id="fanSlider" min="0" max="100" value="0" step="1" />
+        </div>
+        <div class="slider-wrap">
+          <label class="slider-label">Alien <span class="slider-val" id="alienVal">0%</span></label>
+          <input type="range" class="styled-range tuning-slider" id="alienSlider" min="0" max="100" value="0" step="1" />
+        </div>
+        <div class="slider-wrap">
+          <label class="slider-label">Autotune <span class="slider-val" id="autotuneVal">0%</span></label>
+          <input type="range" class="styled-range tuning-slider" id="autotuneSlider" min="0" max="100" value="0" step="1" />
+        </div>
+      </div>
+
+      <!-- Save Voice Mod button (hidden until slider touched) -->
+      <div class="save-mod-wrap hidden" id="saveModWrap">
+        <button class="save-mod-btn" id="saveModBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Save as Voice Mod
+        </button>
+      </div>
+
+      <!-- spacer so content isn't hidden behind the fixed action bar -->
+      <div class="action-bar-spacer"></div>
+
+    </section>
+
+    <!-- ── SOUNDBOARD PAGE ── -->
+    <section class="page" id="page-soundboard">
+
+      <div class="mov-header page-head">
+        <div class="mov-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          Soundboard
+        </div>
+        <div class="mov-sub">Your clips, one tap away. Everything here plays out the cable so your party hears it.</div>
+      </div>
+
+      <!-- Volume row (Stop All lives on its right edge — no separate card) -->
+      <div class="sb-volume-row">
+        <span class="slider-label">Soundboard Volume</span>
+        <input type="range" class="styled-range" id="sbVolume" min="0" max="300" value="100" step="1" />
+        <span class="slider-val" id="sbVolumeVal">100%</span>
+        <button class="stop-all-btn" id="stopAll">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+          </svg>
+          Stop All
+        </button>
+      </div>
+
+      <!-- Grid -->
+      <div class="section-title">Sounds</div>
+      <div class="sb-grid" id="sbGrid">
+        <!-- Sound cards injected here -->
+        <button class="sb-add-btn" id="sbAddBtn" title="Add Sound">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Add Sound</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ── MUSICBOARD PAGE ── -->
+    <section class="page" id="page-musicboard">
+
+      <div class="mov-header page-head">
+        <div class="mov-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+          Musicboard
+        </div>
+        <div class="mov-sub">Full tracks for the vibe. Drop songs in and play them for everyone in the call.</div>
+      </div>
+
+      <!-- Volume row (Stop All lives on its right edge — no separate card) -->
+      <div class="sb-volume-row">
+        <span class="slider-label">Musicboard Volume</span>
+        <input type="range" class="styled-range" id="musicVolume" min="0" max="300" value="100" step="1" />
+        <span class="slider-val" id="musicVolumeVal">100%</span>        <button class="stop-all-btn" id="stopAllMusic">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+          </svg>
+          Stop All
+        </button>
+      </div>
+
+      <!-- Grid -->
+      <div class="section-title">Music</div>
+      <div class="sb-grid" id="musicGrid">
+        <!-- Music cards injected here -->
+        <button class="sb-add-btn" id="musicAddBtn" title="Add Music">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>Add Music</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ── YT MP3 CONVERT PAGE ── -->
+    <section class="page" id="page-ytmp3">
+      <div class="yt-convert-wrap">
+
+        <div class="yt-convert-header">
+          <div class="yt-convert-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color:#f00;">
+              <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.04 0 12 0 12s0 3.96.5 5.81a3.02 3.02 0 0 0 2.12 2.14C4.46 20.5 12 20.5 12 20.5s7.54 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.96 24 12 24 12s0-3.96-.5-5.81zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/>
+            </svg>
+            YouTube → MP3 Converter
+          </div>
+          <div class="yt-convert-sub">Paste a YouTube link, hit Convert, then download or add directly to your soundboard.</div>
+        </div>
+
+        <!-- URL input row -->
+        <div class="yt-url-row">
+          <input type="text" id="ytUrlInput" class="yt-url-input" placeholder="https://www.youtube.com/watch?v=..." />
+          <button class="yt-convert-btn" id="ytConvertBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+            Convert
+          </button>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="yt-progress-wrap" id="ytProgressWrap">
+          <div class="yt-progress-track">
+            <div class="yt-progress-fill" id="ytProgressFill"></div>
+          </div>
+          <span class="yt-progress-label" id="ytProgressLabel">Fetching…</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── VIDEO EDITOR PAGE ── -->
+    <section class="page" id="page-musicvideo">
+      <div class="mov-wrap">
+
+        <div class="mov-header">
+          <div class="mov-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+              <rect x="2" y="4" width="20" height="14" rx="2"/>
+              <polygon points="10 8 15 11 10 14" fill="currentColor" stroke="none"/>
+              <path d="M6 21h12"/>
+            </svg>
+            Video Editor
+          </div>
+          <div class="mov-sub">Stitch multiple clips, trim &amp; slide them, add transitions between cuts, layer music, then export in HD.</div>
+        </div>
+
+        <!-- Instructions -->
+        <ol class="mov-steps">
+          <li><b>Add clips</b> — click <i>Add Video Or Pic</i> (add as many as you want; they play back-to-back). Pictures become slideshow clips.</li>
+          <li><b>Trim &amp; reorder</b> — drag a clip's edges to trim (drag a picture's edge to set how long it shows), drag its body to slide/reorder.</li>
+          <li><b>Transitions</b> — click the <i>＋</i> between two clips to pick a transition (fade, slide, wipe…).</li>
+          <li><b>Music</b> — click <i>Add Music</i> to lay tracks underneath; trim &amp; slide each to the spot you want.</li>
+          <li><b>Export</b> — pick a resolution and hit Download.</li>
+        </ol>
+
+        <!-- Upload row -->
+        <div class="mov-upload-row">
+          <button class="mov-btn mov-btn--ghost" id="movUploadBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Add Video Or Pic
+          </button>
+          <button class="mov-btn mov-btn--ghost" id="movAddMusicBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            Add Music
+          </button>
+          <button class="mov-btn mov-btn--ghost" id="movAddEffectBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3v4M3 5h4M6 17v4M4 19h4M13 3l2.5 6.5L22 12l-6.5 2.5L13 21l-2.5-6.5L4 12l6.5-2.5z"/></svg>
+            Add Effect
+          </button>
+          <button class="mov-btn mov-btn--ghost" id="movAddTextBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            Add Text
+          </button>
+          <button class="mov-btn mov-btn--ghost" id="movAddShapeBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M4 21l7-13 4 7 3-4 3 7z"/></svg>
+            Add Shapes
+          </button>
+          <span class="mov-filename" id="movFileName">No clips yet</span>
+        </div>
+
+        <!-- Editor (hidden until a video is loaded) -->
+        <div class="mov-editor hidden" id="movEditor">
+
+          <!-- Video preview -->
+          <div class="mov-stage">
+            <!-- Frame background — the colored/gradient panel that becomes part of
+                 the video. Sits BEHIND the picture; shows wherever the video
+                 doesn't fill the 16:9 frame. -->
+            <div class="mov-frame-bg" id="movFrameBg"></div>
+            <div class="mov-fx-frame" id="movFxFrame">
+              <video id="movVideo" class="mov-video" preload="auto"></video>
+              <video id="movVideoB" class="mov-video mov-video--b" preload="auto"></video>
+              <!-- picture layers, paired 1:1 with the two video layers above so
+                   image clips reuse the exact same transition/transform logic -->
+              <img id="movImg"  class="mov-video mov-img" alt="" />
+              <img id="movImgB" class="mov-video mov-video--b mov-img" alt="" />
+            </div>
+            <div class="mov-fx-flash" id="movFxFlash"></div>
+            <div class="mov-fx-lines" id="movFxLines"></div>
+            <div class="mov-transition-overlay" id="movTransOverlay"></div>
+            <div class="mov-shape-layer" id="movShapeLayer"><!-- draggable/resizable shapes --></div>
+            <div class="mov-text-layer" id="movTextLayer"><!-- draggable text boxes --></div>
+          </div>
+
+          <!-- Transport for the preview -->
+          <div class="mov-transport">
+            <button class="mov-play-btn" id="movPlayBtn" title="Play / Pause">
+              <svg class="mov-ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="mov-ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            </button>
+            <!-- Rotate the whole project between landscape (16:9) and vertical (9:16) -->
+            <button class="mov-ratio-btn" id="movRatioBtn" title="Rotate ratio (Landscape ⇄ Vertical)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M16 3l3 3-3 3" stroke-width="1.6"/></svg>
+              <span id="movRatioLabel">Landscape</span>
+            </button>
+            <button class="mov-fullscreen-btn" id="movFullscreenBtn" title="Fullscreen preview">
+              <svg class="mov-ic-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+              <svg class="mov-ic-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3v3a2 2 0 0 1-2 2H4M15 3v3a2 2 0 0 0 2 2h3M9 21v-3a2 2 0 0 0-2-2H4M15 21v-3a2 2 0 0 1 2-2h3"/></svg>
+            </button>
+            <span class="mov-time"><span id="movCur">0:00</span> / <span id="movDur">0:00</span></span>
+            <label class="mov-size-slider-wrap" title="Resize preview">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              <input type="range" class="mov-size-slider" id="movSizeSlider" min="50" max="180" step="5" value="100">
+            </label>
+          </div>
+
+          <!-- ── Frame & Fill: turn the 16:9 panel into a colored/gradient/neon
+               border that becomes part of the exported video (Canva-style) ── -->
+          <div class="mov-frame-panel" id="movFramePanel">
+            <div class="mov-frame-head">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+              <span>Frame &amp; Fill</span>
+              <span class="mov-frame-note">The panel color shows around your video — fill it up to hide it.</span>
+            </div>
+
+            <div class="mov-frame-grid">
+              <!-- Fill amount -->
+              <div class="mov-frame-field">
+                <span class="mov-vol-label">Fill Panel</span>
+                <input type="range" id="movFill" class="mov-vol-slider" min="0" max="100" value="0" />
+                <span class="mov-vol-val" id="movFillVal">Fit</span>
+              </div>
+
+              <!-- Reset reposition -->
+              <button class="mov-btn mov-btn--ghost mov-frame-reset" id="movFrameReset" title="Re-center the video in the frame">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                Re-center
+              </button>
+            </div>
+
+            <!-- Background style -->
+            <div class="mov-frame-bgrow">
+              <div class="mov-frame-modes" id="movBgModes">
+                <button class="mov-bgmode active" data-bgmode="solid">Solid</button>
+                <button class="mov-bgmode" data-bgmode="gradient">Gradient</button>
+                <button class="mov-bgmode" data-bgmode="neon">Neon</button>
+              </div>
+
+              <!-- Solid / gradient color inputs -->
+              <div class="mov-frame-colors">
+                <label class="mov-color-chip" title="Color 1">
+                  <input type="color" id="movBgColor1" value="#7c3aed" />
+                </label>
+                <label class="mov-color-chip mov-color-2 hidden" title="Color 2" id="movBgColor2Wrap">
+                  <input type="color" id="movBgColor2" value="#06b6d4" />
+                </label>
+                <div class="mov-frame-angle hidden" id="movBgAngleWrap">
+                  <span class="mov-vol-label">Angle</span>
+                  <input type="range" id="movBgAngle" class="mov-vol-slider" min="0" max="360" value="135" />
+                </div>
+              </div>
+
+              <!-- Quick swatch presets -->
+              <div class="mov-frame-swatches" id="movBgSwatches"></div>
+            </div>
+          </div>
+
+          <!-- Scrub studio: video track (segments + transitions) + music tracks -->
+          <div class="mov-studio" id="movStudio">
+
+            <!-- Zoom controls: scale the timeline so long / many clips are
+                 navigable via the scrollbar, or zoom out to see everything. -->
+            <div class="mov-zoom-bar">
+              <span class="mov-zoom-title">Timeline</span>
+              <div class="mov-zoom-btns">
+                <button class="mov-zoom-btn" id="movZoomOut" title="Zoom out">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+                <button class="mov-zoom-btn mov-zoom-fit" id="movZoomFit" title="Fit everything to view">Fit</button>
+                <button class="mov-zoom-btn" id="movZoomIn" title="Zoom in">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                </button>
+                <span class="mov-zoom-level" id="movZoomLevel">Fit</span>
+              </div>
+
+              <!-- Cut / Split mode toolbar (shown while placing the red line) -->
+              <div class="mov-split-bar hidden" id="movSplitBar">
+                <span class="mov-split-hint">Drag the red line to where you want to cut ✂</span>
+                <button class="mov-zoom-btn mov-split-confirm" id="movSplitConfirm">✂ Confirm Cut</button>
+                <button class="mov-zoom-btn mov-split-cancel" id="movSplitCancel">Cancel</button>
+              </div>
+            </div>
+
+            <div class="mov-studio-body">
+              <!-- fixed label gutter (doesn't scroll) -->
+              <div class="mov-track-labels">
+                <span class="mov-track-label">Video</span>
+                <span class="mov-track-label">FX</span>
+                <span class="mov-track-label">Text</span>
+                <span class="mov-track-label">Shapes</span>
+                <span class="mov-track-label">Music</span>
+              </div>
+
+              <!-- horizontally-scrolling track area -->
+              <div class="mov-scroll" id="movScroll">
+                <div class="mov-scroll-inner" id="movScrollInner">
+                  <!-- playhead (scrolls with the tracks) -->
+                  <div class="mov-playhead" id="movPlayhead"></div>
+                  <!-- split line (Cut/Split mode) — drag to choose where to cut -->
+                  <div class="mov-split-line hidden" id="movSplitLine"><span class="mov-split-grip">✂</span></div>
+
+                  <div class="mov-track-row">
+                    <div class="mov-track mov-track--video" id="movVideoTrack">
+                      <div class="mov-track-hint" id="movVideoHint">Add a video or pic ↑</div>
+                    </div>
+                  </div>
+                  <div class="mov-track-row">
+                    <div class="mov-track mov-track--fx" id="movFxTrack">
+                      <div class="mov-track-hint" id="movFxHint">Add an effect ↑</div>
+                    </div>
+                  </div>
+                  <div class="mov-track-row">
+                    <div class="mov-track mov-track--text" id="movTextTrack">
+                      <div class="mov-track-hint" id="movTextHint">Add text ↑</div>
+                    </div>
+                  </div>
+                  <div class="mov-track-row">
+                    <div class="mov-track mov-track--shape" id="movShapeTrack">
+                      <div class="mov-track-hint" id="movShapeHint">Add a shape ↑</div>
+                    </div>
+                  </div>
+                  <div class="mov-track-row">
+                    <div class="mov-track mov-track--music" id="movMusicTrack">
+                      <div class="mov-track-hint" id="movMusicHint">Add a music track ↑</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div class="mov-options">
+            <div class="mov-vol-field">
+              <span class="mov-vol-label">Music Vol</span>
+              <input type="range" id="movMusicVol" class="mov-vol-slider" min="0" max="150" value="100" />
+              <span class="mov-vol-val" id="movMusicVolVal">100%</span>
+            </div>
+
+            <label class="mov-toggle">
+              <input type="checkbox" id="movMusicFadeIn" />
+              <span class="mov-toggle-track"><span class="mov-toggle-thumb"></span></span>
+              Music Fade In
+            </label>
+
+            <label class="mov-toggle">
+              <input type="checkbox" id="movMusicFadeOut" />
+              <span class="mov-toggle-track"><span class="mov-toggle-thumb"></span></span>
+              Music Fade Out
+            </label>
+
+            <label class="mov-toggle">
+              <input type="checkbox" id="movKeepAudio" checked />
+              <span class="mov-toggle-track"><span class="mov-toggle-thumb"></span></span>
+              Keep Video Audio
+            </label>
+
+            <div class="mov-res-field">
+              <span class="mov-vol-label">Quality</span>
+              <select id="movRes" class="mov-select">
+                <option value="720">720p</option>
+                <option value="1080" selected>1080p HD</option>
+                <option value="1440">1440p QHD</option>
+                <option value="2160">2160p 4K</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Export -->
+          <div class="mov-export-row">
+            <button class="mov-btn mov-btn--primary" id="movExportBtn" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Video
+            </button>
+            <div class="mov-progress hidden" id="movProgress">
+              <div class="mov-progress-track"><div class="mov-progress-fill" id="movProgressFill"></div></div>
+              <span class="mov-progress-label" id="movProgressLabel">Rendering… 0%</span>
+            </div>
+          </div>
+
+        </div><!-- /.mov-editor -->
+      </div>
+
+      <!-- Transition picker overlay -->
+      <div class="modal-backdrop hidden" id="movTransModal">
+        <div class="modal mov-trans-modal">
+          <div class="mov-trans-head">
+            <div class="mov-trans-title">Choose a Transition</div>
+            <button class="mov-trans-close" id="movTransClose">✕</button>
+          </div>
+          <div class="mov-trans-grid" id="movTransGrid"><!-- options injected --></div>
+        </div>
+      </div>
+
+      <!-- Effect picker overlay -->
+      <div class="modal-backdrop hidden" id="movFxModal">
+        <div class="modal mov-trans-modal">
+          <div class="mov-trans-head">
+            <div class="mov-trans-title">Add an Effect</div>
+            <button class="mov-trans-close" id="movFxClose">✕</button>
+          </div>
+          <div class="mov-trans-grid" id="movFxGrid"><!-- options injected --></div>
+        </div>
+      </div>
+
+      <!-- Text editor overlay -->
+      <div class="modal-backdrop hidden" id="movTextModal">
+        <div class="modal mov-text-modal">
+          <div class="mov-trans-head">
+            <div class="mov-trans-title">Text</div>
+            <button class="mov-trans-close" id="movTextClose">✕</button>
+          </div>
+          <div class="mov-text-body">
+            <!-- left: text input + color -->
+            <div class="mov-text-input-col">
+              <label class="mov-text-lbl">Your message</label>
+              <div class="mov-text-input-row">
+                <textarea id="movTextInput" class="mov-text-input" rows="3" placeholder="Type your text…"></textarea>
+                <button class="mov-text-color" id="movTextColorBtn" title="Text color">
+                  <input type="color" id="movTextColor" value="#ffffff" />
+                </button>
+              </div>
+              <div class="mov-text-controls">
+                <span class="mov-vol-label">Size</span>
+                <input type="range" id="movTextSize" class="mov-vol-slider" min="18" max="160" value="56" />
+                <span class="mov-vol-val" id="movTextSizeVal">56</span>
+                <label class="mov-text-toggle"><input type="checkbox" id="movTextOutline" checked /> Outline</label>
+                <label class="mov-text-toggle"><input type="checkbox" id="movTextNeon" /> Neon</label>
+                <label class="mov-text-toggle"><input type="checkbox" id="movTextVertical" /> Vertical Text</label>
+              </div>
+              <button class="mov-btn mov-btn--ghost mov-anim-btn" id="movTextAnimBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Animation: <span id="movTextAnimLabel">None</span>
+              </button>
+            </div>
+            <!-- right: font picker -->
+            <div class="mov-text-font-col">
+              <label class="mov-text-lbl">Font</label>
+              <div class="mov-text-fonts" id="movTextFonts"><!-- fonts injected --></div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-confirm" id="movTextDone">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text animation picker overlay -->
+      <div class="modal-backdrop hidden" id="movAnimModal">
+        <div class="modal mov-trans-modal">
+          <div class="mov-trans-head">
+            <div class="mov-trans-title">Text Animation</div>
+            <button class="mov-trans-close" id="movAnimClose">✕</button>
+          </div>
+          <div class="mov-trans-grid" id="movAnimGrid"><!-- options injected --></div>
+        </div>
+      </div>
+
+      <!-- Shape editor overlay -->
+      <div class="modal-backdrop hidden" id="movShapeModal">
+        <div class="modal mov-text-modal">
+          <div class="mov-trans-head">
+            <div class="mov-trans-title">Shape</div>
+            <button class="mov-trans-close" id="movShapeClose">✕</button>
+          </div>
+          <div class="mov-text-body">
+            <!-- left: shape type + color + outline/neon -->
+            <div class="mov-text-input-col">
+              <label class="mov-text-lbl">Shape</label>
+              <div class="mov-shape-types" id="movShapeTypes"><!-- shape options injected --></div>
+              <div class="mov-text-controls">
+                <span class="mov-vol-label">Thickness</span>
+                <input type="range" id="movShapeThickness" class="mov-vol-slider" min="2" max="40" value="8" />
+                <span class="mov-vol-val" id="movShapeThicknessVal">8</span>
+                <label class="mov-text-toggle"><input type="checkbox" id="movShapeFill" /> Filled</label>
+                <label class="mov-text-toggle"><input type="checkbox" id="movShapeNeon" /> Neon</label>
+              </div>
+              <div class="mov-text-controls">
+                <span class="mov-vol-label">Rotate</span>
+                <input type="range" id="movShapeRotate" class="mov-vol-slider" min="-180" max="180" value="0" />
+                <span class="mov-vol-val" id="movShapeRotateVal">0°</span>
+              </div>
+              <button class="mov-btn mov-btn--ghost mov-anim-btn" id="movShapeAnimBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Animation: <span id="movShapeAnimLabel">None</span>
+              </button>
+            </div>
+            <!-- right: color -->
+            <div class="mov-text-font-col">
+              <label class="mov-text-lbl">Color</label>
+              <div class="mov-shape-color-row">
+                <button class="mov-text-color" id="movShapeColorBtn" title="Shape color">
+                  <input type="color" id="movShapeColor" value="#7c3aed" />
+                </button>
+              </div>
+              <div class="mov-frame-swatches" id="movShapeSwatches"><!-- swatches injected --></div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-confirm" id="movShapeDone">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shape animation picker overlay (same animation set as Text) -->
+      <div class="modal-backdrop hidden" id="movShapeAnimModal">
+        <div class="modal mov-trans-modal">
+          <div class="mov-trans-head">
+            <div class="mov-trans-title">Shape Animation</div>
+            <button class="mov-trans-close" id="movShapeAnimClose">✕</button>
+          </div>
+          <div class="mov-trans-grid" id="movShapeAnimGrid"><!-- options injected --></div>
+        </div>
+      </div>
+
+      <!-- Mute-section overlay -->
+      <div class="modal-backdrop hidden" id="muteModal">
+        <div class="modal mute-modal">
+          <div class="mov-trans-head">
+            <div class="mov-trans-title">Mute a Section</div>
+            <button class="mov-trans-close" id="muteClose">✕</button>
+          </div>
+          <div class="mute-body">
+            <div class="mute-stage"><video id="muteVideo" class="mute-video" controls muted></video></div>
+            <div class="mute-hint">Drag the purple ends over the part you want silenced.</div>
+            <div class="mute-trackwrap">
+              <div class="mute-track" id="muteTrack">
+                <div class="mute-shade" id="muteShade"></div>
+                <div class="mute-h mute-hl" id="muteHL"></div>
+                <div class="mute-h mute-hr" id="muteHR"></div>
+              </div>
+              <div class="mute-readout"><span id="muteReadout">0:00 – 0:00</span></div>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-cancel" id="muteClear">Clear Mute</button>
+            <button class="btn-confirm" id="muteConfirm">✓ Confirm &amp; Update Editor</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MUSIC EDITOR (STUDIO) PAGE ── -->
+    <section class="page" id="page-musiceditor">
+      <div class="mov-wrap me-wrap">
+        <div class="mov-header">
+          <div class="mov-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+              <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+            </svg>
+            Music Editor
+          </div>
+          <div class="mov-sub">Load a beat, pick a voice + autotune, hit record (gold button below) and rap over it. Stop, scrub, preview, then export your track.</div>
+        </div>
+
+        <div class="mov-upload-row">
+          <button class="mov-btn mov-btn--ghost" id="meAddBeatBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            Add Music / Beat
+          </button>
+          <span class="mov-filename" id="meBeatName">No beat loaded</span>
+        </div>
+
+        <!-- Studio body: SFX (left) · timeline (center) · voice/pitch/autotune (right) -->
+        <div class="me-body">
+          <!-- LEFT: sound effects (wide) -->
+          <aside class="me-side me-side--left">
+            <div class="me-panel me-panel--grow">
+              <div class="me-panel-title">Sound Effects</div>
+              <div class="me-sfx" id="meSfx"><!-- sfx buttons injected --></div>
+            </div>
+          </aside>
+
+          <!-- CENTER: timeline tracks -->
+          <div class="me-main">
+            <div class="mov-transport">
+              <button class="mov-play-btn" id="mePlayBtn" title="Play / Pause preview">
+                <svg class="mov-ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg class="mov-ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              </button>
+              <span class="mov-time"><span id="meCur">0:00</span> / <span id="meDur">0:00</span></span>
+              <span class="me-rec-hint" id="meRecHint"></span>
+            </div>
+
+            <div class="mov-studio" id="meStudio">
+              <div class="mov-playhead" id="mePlayhead"></div>
+
+              <div class="mov-track-row">
+                <span class="mov-track-label">Beat</span>
+                <div class="mov-track mov-track--music" id="meBeatTrack">
+                  <div class="mov-track-hint" id="meBeatHint">Add a beat ↑</div>
+                </div>
+              </div>
+
+              <div class="mov-track-row">
+                <span class="mov-track-label">Vocal</span>
+                <div class="mov-track mov-track--text" id="meVocalTrack">
+                  <div class="mov-track-hint" id="meVocalHint">Hit record below to lay vocals</div>
+                </div>
+              </div>
+
+              <div id="meSfxTracks"><!-- sound-effect track rows injected --></div>
+            </div>
+
+            <div class="mov-options">
+              <div class="mov-vol-field">
+                <span class="mov-vol-label">Beat Vol</span>
+                <input type="range" id="meBeatVol" class="mov-vol-slider" min="0" max="150" value="90" />
+                <span class="mov-vol-val" id="meBeatVolVal">90%</span>
+              </div>
+              <div class="mov-vol-field">
+                <span class="mov-vol-label">Vocal Vol</span>
+                <input type="range" id="meVocalVol" class="mov-vol-slider" min="0" max="150" value="110" />
+                <span class="mov-vol-val" id="meVocalVolVal">110%</span>
+              </div>
+            </div>
+
+            <div class="mov-export-row">
+              <button class="mov-btn mov-btn--primary" id="meExportBtn" disabled>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export Song
+              </button>
+              <div class="mov-progress hidden" id="meProgress">
+                <div class="mov-progress-track"><div class="mov-progress-fill" id="meProgressFill"></div></div>
+                <span class="mov-progress-label" id="meProgressLabel">Mixing… 0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: preset voice + pitch + autotune -->
+          <aside class="me-side me-side--right">
+            <div class="me-panel">
+              <div class="me-panel-title">Preset Voice</div>
+              <div class="me-voices" id="meVoices"><!-- voice buttons injected --></div>
+              <div class="me-apply-row" id="meApplyVoiceRow" style="display:none;">
+                <button class="mov-btn mov-btn--ghost" id="meApplyToVocal" title="Re-render your recorded vocal with this voice">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  Apply to recorded vocal
+                </button>
+              </div>
+            </div>
+
+            <div class="me-panel">
+              <div class="me-panel-title">Pitch <span class="me-val" id="mePitchVal">0</span></div>
+              <input type="range" id="mePitch" class="mov-vol-slider" min="-12" max="12" value="0" />
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Add SFX confirm overlay -->
+      <div class="modal-backdrop hidden" id="meSfxModal">
+        <div class="modal">
+          <h3>Add Sound to Song?</h3>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:16px;">Add <strong id="meSfxModalName">this sound</strong> as a new sound-effect track at the playhead?</p>
+          <div class="modal-actions">
+            <button class="btn-cancel" id="meSfxCancel">No</button>
+            <button class="btn-confirm" id="meSfxConfirm">Yes, add it</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TEXT TO SPEECH AI PAGE ── -->
+    <section class="page" id="page-ttsai">
+      <div class="tts-wrap">
+        <div class="mov-header">
+          <div class="mov-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 9h8M8 13h5"/>
+            </svg>
+            Text To Speech AI
+          </div>
+          <div class="mov-sub">Type anything, search 500k+ character &amp; celebrity voices, generate, and it saves as a playable square. Powered by Fish Audio (free).</div>
+        </div>
+
+        <!-- Volume row (same as Soundboard / Musicboard) -->
+        <div class="sb-volume-row">
+          <span class="slider-label">Speech Volume</span>
+          <input type="range" class="styled-range" id="ttsVolume" min="0" max="300" value="100" step="1" />
+          <span class="slider-val" id="ttsVolumeVal">100%</span>
+          <button class="stop-all-btn" id="stopAllTts">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+            </svg>
+            Stop All
+          </button>
+        </div>
+
+        <!-- API key (one-time, free) -->
+        <div class="tts-key-row" id="ttsKeyRow">
+          <input type="password" id="ttsApiKey" class="tts-key-input" placeholder="Paste your free Fish Audio API key…" autocomplete="off" />
+          <a class="tts-key-link" id="ttsKeyLink" href="#">Get a free key →</a>
+          <button class="mov-btn mov-btn--ghost tts-key-save" id="ttsKeySave">Save Key</button>
+        </div>
+
+        <!-- Composer -->
+        <div class="tts-composer">
+          <textarea id="ttsText" class="tts-text" rows="4" placeholder="Type or paste what you want the voice to say…" maxlength="5000"></textarea>
+          <div class="tts-charcount" id="ttsCharCount">0 / 5000</div>
+          <div class="tts-controls">
+            <div class="tts-voice-field">
+              <input type="text" id="ttsVoiceSearch" class="tts-voice-search" placeholder="Search voices (Shrek, Vader, SpongeBob…) then pick below" autocomplete="off" />
+              <select id="ttsVoice" class="tts-voice-select" size="1"></select>
+            </div>
+            <!-- Voice dictation: talk instead of typing; text is inserted live -->
+            <button class="tts-mic-btn" id="ttsMicBtn" title="Dictate with your voice" aria-label="Dictate with your voice">
+              <svg class="tts-mic-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              <!-- live level bars shown while listening -->
+              <span class="tts-mic-wave" id="ttsMicWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </button>
+            <button class="mov-btn mov-btn--primary tts-gen-btn" id="ttsGenBtn" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Generate
+            </button>
+          </div>
+          <div class="tts-mic-status hidden" id="ttsMicStatus"></div>
+
+          <!-- Voice-typing key box — appears the first time you click the mic
+               without a key saved. Free key, no card (Groq / Whisper). -->
+          <div class="tts-stt-key hidden" id="ttsSttKeyBox">
+            <div class="tts-stt-key-msg">🎙️ To voice-type, grab a <b>free</b> speech key (no card needed) — paste it once and talk instead of typing.</div>
+            <div class="tts-stt-key-row">
+              <input type="password" id="ttsSttKey" class="tts-key-input" placeholder="Paste your free speech-to-text key…" autocomplete="off" />
+              <a class="tts-key-link" id="ttsSttKeyLink" href="#">Get a free key →</a>
+              <button class="mov-btn mov-btn--ghost tts-key-save" id="ttsSttKeySave">Save Key</button>
+            </div>
+          </div>
+          <div class="tts-progress hidden" id="ttsProgress">
+            <div class="tts-progress-track"><div class="tts-progress-fill" id="ttsProgressFill"></div></div>
+            <span class="tts-progress-label" id="ttsProgressLabel">Generating… 0%</span>
+          </div>
+        </div>
+
+        <!-- Saved squares -->
+        <div class="section-title">Your Speech Clips</div>
+        <div class="sb-grid" id="ttsGrid">
+          <div class="tts-empty" id="ttsEmpty">Generate a clip above and it'll show up here as a playable square.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MUSIC REMIXER PAGE ── -->
+    <section class="page" id="page-remixer">
+      <div class="rmx-wrap">
+        <div class="mov-header">
+          <div class="mov-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>
+            </svg>
+            Music Remixer
+          </div>
+          <div class="mov-sub">Stack tracks, spin the vinyls like an 80s DJ, balance the volumes, then export your remix.</div>
+        </div>
+
+        <!-- Top bar: transport + export -->
+        <div class="rmx-topbar">
+          <button class="mov-play-btn" id="rmxPlayBtn" title="Play / Pause remix">
+            <svg class="mov-ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="mov-ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+          <span class="mov-time"><span id="rmxCur">0:00</span> / <span id="rmxDur">0:00</span></span>
+          <button class="mov-btn mov-btn--primary rmx-export-btn" id="rmxExportBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Remix
+          </button>
+          <div class="rmx-progress hidden" id="rmxProgress">
+            <div class="mov-progress-track"><div class="mov-progress-fill" id="rmxProgressFill"></div></div>
+            <span class="mov-progress-label" id="rmxProgressLabel">Mixing… 0%</span>
+          </div>
+        </div>
+
+        <!-- Vinyl decks -->
+        <div class="rmx-decks" id="rmxDecks"><!-- turntables injected --></div>
+
+        <!-- Track segments -->
+        <div class="rmx-tracks" id="rmxTracks"><!-- track rows injected --></div>
+
+        <!-- Add track button (moves below the last track) -->
+        <button class="rmx-add-btn" id="rmxAddBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Audio File
+        </button>
+
+        <!-- ── One Song Maker: one base track + draggable/trimmable audio clips laid over it ── -->
+        <div class="rmx-osm-divider">
+          <span>One Song Maker</span>
+        </div>
+        <div class="mov-sub" style="margin:-6px 0 14px;">Load one base song, then drop other audio clips on top — drag them by the middle to place them, drag the edges to trim.</div>
+
+        <div class="rmx-topbar">
+          <button class="mov-play-btn" id="osmPlayBtn" title="Play / Pause">
+            <svg class="mov-ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="mov-ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+          <span class="mov-time"><span id="osmCur">0:00</span> / <span id="osmDur">0:00</span></span>
+          <button class="mov-btn mov-btn--ghost" id="osmAddBaseBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Add Base Audio
+          </button>
+          <button class="mov-btn mov-btn--ghost" id="osmAddClipBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Audio
+          </button>
+          <div class="mov-zoom-btns">
+            <button class="mov-zoom-btn" id="osmZoomOut" title="Zoom out">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+            <button class="mov-zoom-btn" id="osmZoomIn" title="Zoom in">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </button>
+          </div>
+          <button class="mov-btn mov-btn--primary rmx-export-btn" id="osmExportBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Song
+          </button>
+          <div class="rmx-progress hidden" id="osmProgress">
+            <div class="mov-progress-track"><div class="mov-progress-fill" id="osmProgressFill"></div></div>
+            <span class="mov-progress-label" id="osmProgressLabel">Mixing… 0%</span>
+          </div>
+        </div>
+
+        <div class="mov-studio" id="osmStudio">
+          <div class="mov-studio-body">
+            <!-- fixed label gutter (doesn't scroll) -->
+            <div class="mov-track-labels" id="osmLabels">
+              <span class="mov-track-label" id="osmBaseLabel">Base</span>
+            </div>
+            <!-- horizontally-scrolling track area -->
+            <div class="mov-scroll" id="osmScroll">
+              <div class="mov-scroll-inner" id="osmScrollInner">
+                <div class="mov-playhead" id="osmPlayhead"></div>
+                <div class="mov-track-row">
+                  <div class="mov-track mov-track--osm-base" id="osmBaseTrack">
+                    <div class="mov-track-hint" id="osmBaseHint">Add Base Audio ↑</div>
+                  </div>
+                </div>
+                <!-- one row per overlay clip, added dynamically -->
+                <div id="osmClipRows"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PHOTO EDITOR PAGE ── -->
+    <section class="page" id="page-photo">
+      <div class="pe-wrap">
+        <div class="mov-header">
+          <div class="mov-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            Photo Editor
+          </div>
+          <div class="mov-sub">Upload a photo, tweak color / brightness / vignette, add text, crop, then download.</div>
+        </div>
+
+        <!-- top actions -->
+        <div class="pe-topbar">
+          <button class="mov-btn mov-btn--ghost" id="peUploadBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Photo
+          </button>
+          <button class="mov-btn mov-btn--ghost" id="peResetBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Reset
+          </button>
+          <button class="mov-btn mov-btn--primary" id="peDownloadBtn" disabled style="margin-left:auto;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+
+        <div class="pe-body">
+          <!-- preview -->
+          <div class="pe-stage" id="peStage">
+            <div class="pe-empty" id="peEmpty">Upload a photo to start editing ↑</div>
+            <canvas id="peCanvas" class="pe-canvas hidden"></canvas>
+            <!-- crop overlay -->
+            <div class="pe-crop hidden" id="peCropBox"><span class="pe-crop-h pe-crop-nw"></span><span class="pe-crop-h pe-crop-ne"></span><span class="pe-crop-h pe-crop-sw"></span><span class="pe-crop-h pe-crop-se"></span></div>
+            <!-- draggable text boxes injected here -->
+            <div class="pe-text-layer" id="peTextLayer"></div>
+          </div>
+
+          <!-- controls -->
+          <aside class="pe-controls">
+            <div class="pe-group">
+              <div class="pe-group-title">Adjust</div>
+              <label class="pe-slider-lbl">Brightness <span id="peBrightVal">100%</span></label>
+              <input type="range" id="peBright" class="mov-vol-slider" min="0" max="200" value="100">
+              <label class="pe-slider-lbl">Contrast <span id="peContrastVal">100%</span></label>
+              <input type="range" id="peContrast" class="mov-vol-slider" min="0" max="200" value="100">
+              <label class="pe-slider-lbl">Saturation <span id="peSatVal">100%</span></label>
+              <input type="range" id="peSat" class="mov-vol-slider" min="0" max="300" value="100">
+              <label class="pe-slider-lbl">Hue <span id="peHueVal">0°</span></label>
+              <input type="range" id="peHue" class="mov-vol-slider" min="0" max="360" value="0">
+              <label class="pe-slider-lbl">Sepia <span id="peSepiaVal">0%</span></label>
+              <input type="range" id="peSepia" class="mov-vol-slider" min="0" max="100" value="0">
+              <label class="pe-slider-lbl">Grayscale <span id="peGrayVal">0%</span></label>
+              <input type="range" id="peGray" class="mov-vol-slider" min="0" max="100" value="0">
+              <label class="pe-slider-lbl">Blur <span id="peBlurVal">0px</span></label>
+              <input type="range" id="peBlur" class="mov-vol-slider" min="0" max="20" value="0">
+              <label class="pe-slider-lbl">Opacity <span id="peOpacityVal">100%</span></label>
+              <input type="range" id="peOpacity" class="mov-vol-slider" min="0" max="100" value="100">
+              <label class="pe-slider-lbl">Vignette <span id="peVigVal">0%</span></label>
+              <input type="range" id="peVig" class="mov-vol-slider" min="0" max="100" value="0">
+              <label class="pe-slider-lbl">Invert <span id="peInvertVal">0%</span></label>
+              <input type="range" id="peInvert" class="mov-vol-slider" min="0" max="100" value="0">
+            </div>
+
+            <div class="pe-group">
+              <div class="pe-group-title">Text</div>
+              <div class="pe-text-row">
+                <input type="text" id="peTextInput" class="pe-text-input" placeholder="Text to add…">
+                <button class="pe-text-color" id="peTextColorBtn" title="Color"><input type="color" id="peTextColor" value="#ffffff"></button>
+              </div>
+              <select id="peTextFont" class="pe-font-select" title="Font">
+                <option value="Impact, sans-serif" selected>Impact</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="'Arial Black', sans-serif">Arial Black</option>
+                <option value="'Comic Sans MS', cursive">Comic Sans</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="'Courier New', monospace">Courier</option>
+                <option value="Verdana, sans-serif">Verdana</option>
+                <option value="Tahoma, sans-serif">Tahoma</option>
+                <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+                <option value="'Segoe UI', sans-serif">Segoe UI</option>
+                <option value="Calibri, sans-serif">Calibri</option>
+                <option value="'Bauhaus 93', fantasy">Bauhaus</option>
+                <option value="'Ink Free', cursive">Ink Free</option>
+              </select>
+              <div class="pe-text-controls">
+                <span style="font-size:11px;color:var(--text3)">Size</span>
+                <input type="range" id="peTextSize" class="mov-vol-slider" min="12" max="160" value="48">
+                <label class="mov-text-toggle"><input type="checkbox" id="peTextOutline" checked> Outline</label>
+              </div>
+              <label class="pe-slider-lbl" style="margin-top:8px;">Rotation <span id="peTextRotVal">0°</span></label>
+              <input type="range" id="peTextRot" class="mov-vol-slider" min="-180" max="180" value="0">
+              <button class="mov-btn mov-btn--ghost pe-add-text" id="peAddTextBtn" disabled>+ Add Text</button>
+            </div>
+
+            <div class="pe-group">
+              <div class="pe-group-title">Crop</div>
+              <button class="mov-btn mov-btn--ghost pe-crop-btn" id="peCropToggle" disabled>Start Crop</button>
+              <button class="mov-btn mov-btn--ghost pe-crop-apply hidden" id="peCropApply">Apply Crop</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SCREEN RECORDING PAGE ── -->
+    <section class="page" id="page-recording">
+      <div class="rec-wrap">
+        <div class="mov-header">
+          <div class="mov-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+              <rect x="2" y="4" width="20" height="14" rx="2"/><circle cx="12" cy="11" r="3.2"/>
+            </svg>
+            Recording
+          </div>
+          <div class="mov-sub">Pick a monitor, hit record, then trim / cut / crop and save. Like a snipping tool for video.</div>
+        </div>
+
+        <!-- Tab switch: Record  |  Videos Recorded -->
+        <div class="rec-tabs">
+          <button class="rec-tab active" data-rectab="record">🎥 Record</button>
+          <button class="rec-tab" data-rectab="library">🎞️ Videos Recorded</button>
+        </div>
+
+        <!-- RECORD PANEL -->
+        <div class="rec-panel" id="recPanelRecord">
+          <div class="rec-controls">
+            <div class="rec-src-field">
+              <label class="mov-vol-label">Monitor / Screen</label>
+              <select id="recSource" class="mov-select rec-select"><option>Loading screens…</option></select>
+            </div>
+            <label class="mov-text-toggle"><input type="checkbox" id="recAudio" checked /> System audio</label>
+            <button class="mov-btn mov-btn--primary rec-btn" id="recStartBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+              <span id="recBtnLabel">Start Recording</span>
+              <span class="rec-timer" id="recTimer"></span>
+            </button>
+          </div>
+          <div class="rec-preview-stage">
+            <video id="recLive" class="rec-live" muted autoplay></video>
+            <div class="rec-live-empty" id="recLiveEmpty">Your screen preview will show here once recording starts.</div>
+          </div>
+        </div>
+
+        <!-- LIBRARY PANEL -->
+        <div class="rec-panel hidden" id="recPanelLibrary">
+          <div class="rec-grid" id="recGrid">
+            <div class="tts-empty" id="recLibEmpty">No recordings yet — record one on the Record tab.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POST-RECORD EDIT OVERLAY -->
+      <div class="modal-backdrop hidden" id="recEditModal">
+        <div class="modal rec-edit-modal">
+          <div class="mov-trans-head">
+            <div class="mov-trans-title">Edit Recording</div>
+            <button class="mov-trans-close" id="recEditClose">✕</button>
+          </div>
+          <div class="rec-edit-body">
+            <div class="rec-edit-stage" id="recEditStage">
+              <video id="recEditVideo" class="rec-edit-video" controls></video>
+              <div class="rec-crop-box hidden" id="recCropBox"><span class="pe-crop-h pe-crop-nw"></span><span class="pe-crop-h pe-crop-ne"></span><span class="pe-crop-h pe-crop-sw"></span><span class="pe-crop-h pe-crop-se"></span></div>
+            </div>
+
+            <!-- mode picker -->
+            <div class="rec-mode-btns">
+              <button class="rec-mode active" data-mode="trim" title="Keep only the selected range">✂ Trim</button>
+              <button class="rec-mode" data-mode="cut" title="Cut out the selected range">🗑 Cut Out</button>
+              <button class="rec-mode" data-mode="crop" title="Crop the video frame">⛶ Crop</button>
+            </div>
+
+            <!-- selection track (trim = keep green range; cut = remove red range) -->
+            <div class="rec-trim">
+              <div class="rec-trim-inner" id="recTrimWrap">
+                <div class="rec-trim-label"><span id="recTrimTitle">Trim — drag handles to keep this range</span> <span id="recTrimReadout">0:00 – 0:00</span></div>
+                <div class="rec-trim-track" id="recTrimTrack">
+                  <div class="rec-trim-range" id="recTrimRange"></div>
+                  <div class="rec-trim-handle rec-trim-l" id="recTrimL"></div>
+                  <div class="rec-trim-handle rec-trim-r" id="recTrimR"></div>
+                  <div class="rec-trim-play" id="recTrimPlay"></div>
+                </div>
+              </div>
+              <div class="rec-crop-hint hidden" id="recCropHint">Drag the box on the video, then confirm.</div>
+              <div class="rec-confirm-row">
+                <button class="mov-btn mov-btn--ghost rec-confirm" id="recConfirmTrim">✂ Confirm Trim</button>
+                <button class="mov-btn mov-btn--ghost rec-confirm hidden" id="recConfirmCut">🗑 Confirm Cut Out</button>
+                <button class="mov-btn mov-btn--ghost rec-confirm hidden" id="recConfirmCrop">⛶ Confirm Crop</button>
+                <button class="mov-btn mov-btn--ghost rec-confirm hidden" id="recUndo">↶ Undo</button>
+                <span class="rec-applied hidden" id="recApplied">✓ Applied — ready to save</span>
+              </div>
+            </div>
+
+            <div class="rec-edit-controls">
+              <input type="text" id="recName" class="rec-name-input" placeholder="Name this video…" />
+            </div>
+
+            <div class="mov-progress hidden" id="recEditProgress">
+              <div class="mov-progress-track"><div class="mov-progress-fill" id="recEditProgFill"></div></div>
+              <span class="mov-progress-label" id="recEditProgLabel">Saving… 0%</span>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn-cancel" id="recDiscard">Discard</button>
+            <button class="btn-confirm" id="recSaveBtn">💾 Save Video</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROMPT TO IMAGE PAGE ── -->
+    <section class="page" id="page-promptimage">
+      <div class="p2i-wrap">
+        <div class="mov-header">
+          <div class="mov-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/>
+            </svg>
+            Prompt To Image
+          </div>
+          <div class="mov-sub">Describe anything and generate an AI image. Free &amp; unlimited — no key needed.</div>
+        </div>
+
+        <div class="p2i-grid">
+          <!-- controls -->
+          <div class="p2i-controls">
+            <label class="p2i-label">Your Prompt</label>
+            <textarea id="p2iPrompt" class="p2i-textarea" rows="5" maxlength="1200" placeholder="e.g. a neon cyberpunk fox dj spinning turntables in a rainy tokyo alley, cinematic, ultra detailed"></textarea>
+
+            <div class="p2i-row">
+              <div class="p2i-field">
+                <label class="p2i-label">Models</label>
+                <!-- custom dropdown so locked (premium) models can be greyed + tooltipped -->
+                <div class="p2i-dd" id="p2iModelDD">
+                  <button type="button" class="p2i-dd-btn" id="p2iModelBtn"><span id="p2iModelBtnTxt">Flux — Balanced</span><span class="p2i-dd-caret">▾</span></button>
+                  <div class="p2i-dd-menu hidden" id="p2iModelMenu">
+                    <div class="p2i-dd-group">Free — no key needed</div>
+                    <div class="p2i-dd-opt selected" data-val="flux">Flux — Balanced</div>
+                    <div class="p2i-dd-opt" data-val="turbo">Turbo — Fast</div>
+                    <div class="p2i-dd-opt" data-val="realistic">Realistic — Photo</div>
+                    <div class="p2i-dd-opt" data-val="cinematic">Cinematic — Film</div>
+                    <div class="p2i-dd-opt" data-val="anime">Anime</div>
+                    <div class="p2i-dd-opt" data-val="render3d">3D Render</div>
+                    <div class="p2i-dd-opt" data-val="digital">Digital Art</div>
+                    <div class="p2i-dd-opt" data-val="oil">Oil Painting</div>
+                    <div class="p2i-dd-opt" data-val="watercolor">Watercolor</div>
+                    <div class="p2i-dd-opt" data-val="fantasy">Fantasy Art</div>
+                    <div class="p2i-dd-opt" data-val="cyberpunk">Cyberpunk Neon</div>
+                    <div class="p2i-dd-opt" data-val="comic">Comic / Ink</div>
+                    <div class="p2i-dd-opt" data-val="pixel">Pixel Art</div>
+                    <div class="p2i-dd-opt" data-val="lowpoly">Low Poly 3D</div>
+                    <div class="p2i-dd-group">Premium — free API key required 🔒</div>
+                    <div class="p2i-dd-opt locked" data-val="gptimage" data-premium="1">GPT Image — HD 🔒</div>
+                    <div class="p2i-dd-opt locked" data-val="nanobanana-2-lite" data-premium="1">NanoBanana 2 — Fast HD 🔒</div>
+                    <div class="p2i-dd-opt locked" data-val="ideogram-v4-turbo" data-premium="1">Ideogram 4 Turbo 🔒</div>
+                    <div class="p2i-dd-opt locked" data-val="qwen-image" data-premium="1">Qwen Image Plus 🔒</div>
+                    <div class="p2i-dd-opt locked" data-val="zimage" data-premium="1">Z-Image Turbo 🔒</div>
+                    <div class="p2i-dd-opt locked" data-val="klein" data-premium="1">FLUX.2 Klein 🔒</div>
+                    <div class="p2i-dd-opt locked" data-val="grok-imagine" data-premium="1">Grok Imagine 🔒</div>
+                    <div class="p2i-dd-opt locked" data-val="nova-canvas" data-premium="1">Nova Canvas 🔒</div>
+                    <div class="p2i-dd-opt locked" data-val="p-image" data-premium="1">Pruna P-Image 🔒</div>
+                  </div>
+                </div>
+              </div>
+              <div class="p2i-field">
+                <label class="p2i-label">Size</label>
+                <select id="p2iSize" class="p2i-select">
+                  <option value="1024x1024">Square — 1024×1024</option>
+                  <option value="1280x720">Landscape — 1280×720</option>
+                  <option value="720x1280">Portrait — 720×1280</option>
+                  <option value="1920x1080">Full HD — 1920×1080</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="p2i-toggle"><input type="checkbox" id="p2iEnhance" checked /> <span>Auto-enhance my prompt (better detail)</span></label>
+
+            <button class="p2i-generate" id="p2iGenerate">✨ Generate Image</button>
+            <div class="p2i-hint" id="p2iHint">Tip: be specific — subject, style, lighting, mood.</div>
+          </div>
+
+          <!-- preview -->
+          <div class="p2i-stage">
+            <!-- Free API key unlock — sits above the image display -->
+            <div class="p2i-key">
+              <div class="p2i-key-txt">Want stronger models? Get a <b>FREE</b> API key for better image quality.</div>
+              <div class="p2i-key-row">
+                <button type="button" class="p2i-key-get" id="p2iKeyGet">🔑 Get API Key</button>
+                <input type="text" class="p2i-key-input" id="p2iKeyInput" placeholder="Paste your key here…" autocomplete="off" spellcheck="false" />
+                <button type="button" class="p2i-key-save" id="p2iKeySave">Save</button>
+              </div>
+              <div class="p2i-key-status" id="p2iKeyStatus"></div>
+            </div>
+            <div class="p2i-canvas" id="p2iCanvas">
+              <div class="p2i-empty" id="p2iEmpty">
+                <div class="p2i-empty-ico">🖼️</div>
+                <div>Your generated image will appear here</div>
+              </div>
+              <div class="p2i-loading hidden" id="p2iLoading">
+                <div class="p2i-spinner"></div>
+                <div id="p2iLoadingTxt">Generating…</div>
+              </div>
+              <img id="p2iImg" class="p2i-img hidden" alt="generated image" />
+            </div>
+            <div class="p2i-actions hidden" id="p2iResultActions">
+              <button class="p2i-act" id="p2iSave">💾 Save Image</button>
+              <button class="p2i-act" id="p2iRegen">🔄 Regenerate</button>
+              <button class="p2i-act" id="p2iOpen">↗ Open Full Size</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WEB AUDIO PAGE (in-app browser → routes web audio out the cable) ── -->
+    <section class="page" id="page-webaudio">
+      <div class="wa-wrap">
+
+        <!-- Military-feed lens — only "on" while Home is the active view
+             (:has() reads .wa-home's own .hidden state, no JS needed). Sweeps
+             the WHOLE page (topbar included), not just the logo box, plus a
+             REC badge + targeting corners + coord readout to sell "hacked
+             surveillance feed" rather than just a glitchy logo. -->
+        <div class="wa-feed-lens" aria-hidden="true">
+          <div class="wa-feed-tear"></div>
+          <div class="wa-feed-corner tl"></div>
+          <div class="wa-feed-corner tr"></div>
+          <div class="wa-feed-corner bl"></div>
+          <div class="wa-feed-corner br"></div>
+          <div class="wa-feed-rec"><span class="wa-feed-rec-dot"></span>REC</div>
+          <div class="wa-feed-coords">36.117 N / 115.173 W &nbsp;·&nbsp; CH 04 &nbsp;·&nbsp; <span class="wa-feed-clock" id="waFeedClock">00:00:00</span></div>
+          <div class="wa-feed-tag">SIG-LOST&nbsp;&nbsp;RETRY…</div>
+        </div>
+
+        <!-- Topbar: source buttons + broadcast state (military-feed skin
+             kicks in automatically while Home is active, via the CSS above) -->
+        <div class="wa-topbar">
+          <div class="wa-tabs">
+            <button class="wa-tab active" data-wa="home"><i class="fa-solid fa-house"></i> Home</button>
+            <button class="wa-tab" data-wa="https://www.youtube.com" data-brand="#ff2f2f"><i class="fa-brands fa-youtube"></i> YouTube</button>
+            <button class="wa-tab" data-wa="https://soundcloud.com/discover" data-brand="#ff7a2f"><i class="fa-brands fa-soundcloud"></i> SoundCloud</button>
+            <button class="wa-tab" data-wa="https://www.101soundboards.com" data-brand="#22d3ee"><i class="fa-solid fa-grip"></i> 101 Soundboards</button>
+          </div>
+          <div class="wa-bcast" id="waBcast" title="When lit, whatever plays here is heard by your party through the cable">
+            <span class="wa-bcast-dot"></span><span id="waBcastTxt">Broadcasting to party</span>
+          </div>
+        </div>
+
+        <!-- Volume row (same as Soundboard / Musicboard / TTS) — 0–300% -->
+        <div class="sb-volume-row">
+          <span class="slider-label">Web Audio Volume</span>
+          <input type="range" class="styled-range" id="waVolume" min="0" max="300" value="100" step="1" />
+          <span class="slider-val" id="waVolumeVal">100%</span>
+        </div>
+
+        <!-- Address bar (hidden on Home) -->
+        <div class="wa-addr hidden" id="waAddrRow">
+          <button class="wa-nav-btn" id="waBack"  title="Back">‹</button>
+          <button class="wa-nav-btn" id="waFwd"   title="Forward">›</button>
+          <button class="wa-nav-btn" id="waReload" title="Reload">⟳</button>
+          <input type="text" class="wa-url" id="waUrl" placeholder="Search or paste a link…" spellcheck="false" autocomplete="off" />
+          <button class="wa-go" id="waGo">Go</button>
+        </div>
+
+        <!-- HOME: haunted-VHS hacker terminal vibe -->
+        <div class="wa-home" id="waHome">
+          <div class="wa-vhs-scan"></div>
+          <div class="wa-vhs-noise"></div>
+          <div class="wa-vhs-tracking"></div>
+          <div class="wa-vhs-vignette"></div>
+          <div class="wa-home-inner">
+            <div class="wa-logo-stack" id="waLogoStack">
+              <!-- Haunted-VHS static-lightning field — jagged, violent, sick-green
+                   + blood-red + dirty-white, like a dying CRT arcing at the logo.
+                   No soft ornamental branches — hard zigzag fractures only. -->
+              <svg class="wa-bolts" viewBox="0 0 100 66.7" preserveAspectRatio="none" aria-hidden="true">
+                <!-- top-left fracture -->
+                <g class="wa-bolt wa-bolt-p1" fill="none" stroke="#b388ff" stroke-width="0.4" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M1,9 L9,14 L4,16 L14,24 L7,26 L18,38"/>
+                  <path d="M9,14 L15,12 L12,18"/>
+                  <path d="M14,24 L20,21 L19,27"/>
+                </g>
+                <g class="wa-bolt wa-bolt-w1" fill="none" stroke="#f3e8ff" stroke-width="0.15" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M1,9 L9,14 L4,16 L14,24 L7,26 L18,38"/>
+                </g>
+                <!-- top-right fracture -->
+                <g class="wa-bolt wa-bolt-c1" fill="none" stroke="#c026d3" stroke-width="0.36" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M99,5 L90,12 L96,15 L84,22 L91,24 L80,34"/>
+                  <path d="M90,12 L84,10 L87,16"/>
+                </g>
+                <g class="wa-bolt wa-bolt-w2" fill="none" stroke="#f3e8ff" stroke-width="0.14" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M99,5 L90,12 L96,15 L84,22 L91,24 L80,34"/>
+                </g>
+                <!-- bottom-left fracture -->
+                <g class="wa-bolt wa-bolt-p2" fill="none" stroke="#a855f7" stroke-width="0.34" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M5,61 L14,53 L9,50 L20,43 L15,40 L26,33"/>
+                  <path d="M14,53 L20,55 L17,49"/>
+                </g>
+                <g class="wa-bolt wa-bolt-w3" fill="none" stroke="#f3e8ff" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M5,61 L14,53 L9,50 L20,43 L15,40 L26,33"/>
+                </g>
+                <!-- bottom-right fracture -->
+                <g class="wa-bolt wa-bolt-c2" fill="none" stroke="#9333ea" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M96,61 L87,52 L92,49 L82,41 L88,38 L76,30"/>
+                </g>
+                <g class="wa-bolt wa-bolt-w4" fill="none" stroke="#f3e8ff" stroke-width="0.13" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M96,61 L87,52 L92,49 L82,41 L88,38 L76,30"/>
+                </g>
+                <!-- top-center fracture, stabs straight down -->
+                <g class="wa-bolt wa-bolt-c3" fill="none" stroke="#b388ff" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M47,0 L51,7 L44,9 L53,17 L46,19 L54,26"/>
+                </g>
+                <g class="wa-bolt wa-bolt-w5" fill="none" stroke="#f3e8ff" stroke-width="0.12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M47,0 L51,7 L44,9 L53,17 L46,19 L54,26"/>
+                </g>
+                <!-- bottom-center fracture -->
+                <g class="wa-bolt wa-bolt-p3" fill="none" stroke="#c026d3" stroke-width="0.3" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M57,66 L53,57 L60,55 L51,47 L58,45 L48,38"/>
+                </g>
+                <g class="wa-bolt wa-bolt-w6" fill="none" stroke="#f3e8ff" stroke-width="0.12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2">
+                  <path d="M57,66 L53,57 L60,55 L51,47 L58,45 L48,38"/>
+                </g>
+                <!-- mega ground-strike: raw white-hot fracture ripping across the top -->
+                <g class="wa-bolt wa-bolt-mega" fill="none" stroke="#f3e8ff" stroke-width="0.24" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" vector-effect="non-scaling-stroke">
+                  <path d="M-2,17 L15,12 L10,14 L29,9 L24,11.5 L47,7 L42,9.5 L65,6 L60,8.5 L102,5"/>
+                </g>
+                <g class="wa-bolt wa-bolt-mega-core" fill="none" stroke="#b388ff" stroke-width="0.11" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2" vector-effect="non-scaling-stroke">
+                  <path d="M-2,17 L15,12 L10,14 L29,9 L24,11.5 L47,7 L42,9.5 L65,6 L60,8.5 L102,5"/>
+                </g>
+              </svg>
+              <img class="wa-logo-img wa-logo-base"   src="googlepic1.png" alt="Google — Endless Edition" />
+              <img class="wa-logo-img wa-logo-strobe" src="googlepic2.png" alt="" aria-hidden="true" />
+            </div>
+            <div class="wa-tagline">Search the web &amp; play anything — straight to your party</div>
+            <div class="wa-search-wrap">
+              <form class="wa-search" id="waSearchForm">
+                <span class="wa-search-prompt">&gt;</span>
+                <i class="fa-solid fa-magnifying-glass wa-search-ic"></i>
+                <input type="text" class="wa-search-in" id="waSearchIn" placeholder="Search Google or the web…" spellcheck="false" autocomplete="off" />
+                <button type="submit" class="wa-search-go">Search</button>
+                <span class="wa-search-scan"></span>
+              </form>
+            </div>
+            <div class="wa-quick">
+              <button class="wa-chip" data-wa="https://www.youtube.com"      data-brand="#ff2f2f"><i class="fa-brands fa-youtube"></i> YouTube</button>
+              <button class="wa-chip" data-wa="https://soundcloud.com/discover" data-brand="#ff7a2f"><i class="fa-brands fa-soundcloud"></i> SoundCloud</button>
+              <button class="wa-chip" data-wa="https://www.101soundboards.com" data-brand="#22d3ee"><i class="fa-solid fa-grip"></i> Soundboards</button>
+              <button class="wa-chip" data-wa="https://open.spotify.com"      data-brand="#3fd15a"><i class="fa-brands fa-spotify"></i> Spotify</button>
+            </div>
+            <div class="wa-home-note">Plays through Endless → your VB-Cable, same as your soundboard. No PC-audio toggle, no echo.</div>
+          </div>
+        </div>
+
+        <!-- RESULTS: docked search bar + filter tabs + live results below,
+             all inside the same neon shell. Used for plain search queries
+             (typed at Home or re-searched from here); direct site picks
+             (YouTube/SoundCloud/etc.) still use the plain full-page Browser. -->
+        <div class="wa-results hidden" id="waResults">
+          <div class="wa-results-bar">
+            <!-- our own Google/Endless wordmark top-left, replacing Google's -->
+            <button class="wa-results-logo" id="waResultsLogo" title="Back to Endless home">
+              <img src="googlepic2.png" alt="Endless" class="wa-results-logo-img" />
+            </button>
+            <div class="wa-search-wrap wa-search-wrap--dock" id="waResultsSearchWrap">
+              <form class="wa-search wa-search--dock" id="waResultsSearchForm">
+                <span class="wa-search-prompt">&gt;</span>
+                <i class="fa-solid fa-magnifying-glass wa-search-ic"></i>
+                <input type="text" class="wa-search-in" id="waResultsSearchIn" placeholder="Search Google or the web…" spellcheck="false" autocomplete="off" />
+                <button type="submit" class="wa-search-go">Search</button>
+                <span class="wa-search-scan"></span>
+              </form>
+            </div>
+            <div class="wa-results-status"><span class="wa-results-status-dot"></span>LIVE FEED</div>
+          </div>
+          <div class="wa-filters" id="waFilters">
+            <button class="wa-filter active" data-tbm="">
+              <i class="fa-solid fa-list"></i> All
+            </button>
+            <button class="wa-filter" data-tbm="isch">
+              <i class="fa-solid fa-image"></i> Images
+            </button>
+            <button class="wa-filter" data-tbm="vid">
+              <i class="fa-solid fa-film"></i> Videos
+            </button>
+            <button class="wa-filter" data-tbm="nws">
+              <i class="fa-solid fa-newspaper"></i> News
+            </button>
+            <button class="wa-filter" data-tbm="shop">
+              <i class="fa-solid fa-bag-shopping"></i> Shopping
+            </button>
+          </div>
+          <div class="wa-results-frame">
+            <webview id="waResultsView" class="wa-view" allowpopups disablewebsecurity></webview>
+          </div>
+        </div>
+
+        <!-- BROWSER: the in-app webview (direct site picks — YouTube etc.) -->
+        <div class="wa-browser hidden" id="waBrowser">
+          <!-- disablewebsecurity lets us tap cross-origin media audio (YouTube etc.)
+               so it can play to BOTH your speakers AND the cable at once. -->
+          <webview id="waView" class="wa-view" allowpopups disablewebsecurity></webview>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── ENDLESS DESK PAGE ── -->
+    <section class="page" id="page-endlessdesk">
+      <div class="edk-wrap">
+        <div class="mov-header">
+          <div class="mov-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+              <rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8M12 16v5"/>
+            </svg>
+            Endless Desk
+          </div>
+          <div class="mov-sub">Remote desktop between Endless users. Share your screen or take control of theirs.</div>
+        </div>
+
+        <!-- Your own ID — what you give out so people can reach you -->
+        <div class="edk-id-card">
+          <div class="edk-id-left">
+            <div class="edk-id-label">Your Endless Desk ID</div>
+            <div class="edk-id-value" id="edkMyId">— — — — — —</div>
+          </div>
+          <div class="edk-id-right">
+            <button class="edk-ghost-btn" id="edkCopyId" title="Copy your ID">📋 Copy</button>
+            <label class="edk-allow">
+              <input type="checkbox" id="edkAllowIncoming" />
+              <span>Allow people to connect to me</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="edk-grid">
+          <!-- controls -->
+          <div class="edk-controls">
+            <label class="edk-label">Remote Endless Desk ID</label>
+            <input type="text" id="edkPeerId" class="edk-input" placeholder="e.g. 482 913 660"
+                   autocomplete="off" spellcheck="false" inputmode="numeric" maxlength="14" />
+
+            <button class="edk-connect" id="edkConnect">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/>
+                <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+              </svg>
+              Connect
+            </button>
+            <button class="edk-disconnect hidden" id="edkDisconnect">■ Disconnect</button>
+
+            <div class="edk-status" id="edkStatus">Not connected.</div>
+
+            <div class="edk-divider"></div>
+
+            <label class="edk-label">Session</label>
+            <label class="edk-toggle">
+              <input type="checkbox" id="edkAllowControl" />
+              <span>Let them control my mouse &amp; keyboard</span>
+            </label>
+            <label class="edk-toggle">
+              <input type="checkbox" id="edkShareAudio" checked />
+              <span>Share my audio too</span>
+            </label>
+
+            <div class="edk-hint" id="edkHint">
+              Share your ID with a friend, or paste theirs above to connect.
+            </div>
+          </div>
+
+          <!-- remote screen -->
+          <div class="edk-stage">
+            <div class="edk-screen" id="edkScreen">
+              <div class="edk-empty" id="edkEmpty">
+                <div class="edk-empty-ico">🖥️</div>
+                <div class="edk-empty-title">No active session</div>
+                <div class="edk-empty-sub">Enter an Endless Desk ID and hit Connect</div>
+              </div>
+
+              <div class="edk-loading hidden" id="edkLoading">
+                <div class="edk-spinner"></div>
+                <div id="edkLoadingTxt">Connecting…</div>
+              </div>
+
+              <video id="edkVideo" class="edk-video hidden" autoplay playsinline></video>
+
+              <!-- Lights up when input is being forwarded to the remote machine -->
+              <div class="edk-control-badge hidden" id="edkControlBadge">
+                <span class="edk-control-dot"></span> Controlling remote
+              </div>
+            </div>
+
+            <div class="edk-bar hidden" id="edkBar">
+              <div class="edk-bar-info">
+                <span class="edk-live-dot"></span>
+                <span id="edkBarPeer">—</span>
+                <span class="edk-bar-sep">•</span>
+                <span id="edkBarStats">—</span>
+              </div>
+              <div class="edk-bar-actions">
+                <button class="edk-act" id="edkTakeControl" title="Request mouse &amp; keyboard control">🖱 Take Control</button>
+                <button class="edk-act" id="edkFullscreen" title="Fullscreen">⛶ Fullscreen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SETTINGS PAGE ── -->
+    <section class="page" id="page-settings">
+      <div class="st-root">
+
+        <!-- ═══ HOME: three big menu cards ═══ -->
+        <div class="st-view st-home" id="stHome">
+          <div class="st-hero">
+            <div class="st-hero-badge">⚙ Control Center</div>
+            <h1 class="st-hero-title">Settings</h1>
+            <p class="st-hero-sub">Tune the app, your audio, and how the world sees you.</p>
+          </div>
+
+          <div class="st-menu">
+            <button class="st-tile st-tile--panel" data-open="panel">
+              <div class="st-tile-glow"></div>
+              <div class="st-tile-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              </div>
+              <div class="st-tile-text">
+                <div class="st-tile-name">Panel Settings</div>
+                <div class="st-tile-desc">Window look, layout &amp; app behavior.</div>
+              </div>
+              <svg class="st-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+
+            <button class="st-tile st-tile--audio" data-open="audio">
+              <div class="st-tile-glow"></div>
+              <div class="st-tile-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10v4h4l5 5V5L7 10H3z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19.5 5.5a9 9 0 0 1 0 13"/></svg>
+              </div>
+              <div class="st-tile-text">
+                <div class="st-tile-name">Audio Settings</div>
+                <div class="st-tile-desc">Devices, routing &amp; monitoring.</div>
+              </div>
+              <svg class="st-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+
+            <button class="st-tile st-tile--profile" data-open="profile">
+              <div class="st-tile-glow"></div>
+              <div class="st-tile-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+              </div>
+              <div class="st-tile-text">
+                <div class="st-tile-name">Profile Settings</div>
+                <div class="st-tile-desc">Design your profile card &amp; status.</div>
+              </div>
+              <svg class="st-tile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <!-- Quick toggles -->
+          <div class="st-toggles">
+            <div class="st-toggle-row">
+              <div class="st-toggle-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+              </div>
+              <div class="st-toggle-text">
+                <div class="st-toggle-name">J.A.R.V.I.S / Welcome Audio</div>
+                <div class="st-toggle-desc">Show the sidebar J.A.R.V.I.S assistant and play his voice + the launch welcome sound. Turn off to hide him and silence all of it.</div>
+              </div>
+              <label class="st-switch">
+                <input type="checkbox" id="stJarvisToggle" checked />
+                <span class="st-switch-track"><span class="st-switch-thumb"></span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ PANEL SETTINGS ═══ -->
+        <div class="st-view hidden" id="stPanel">
+          <button class="st-back" data-back>‹ Settings</button>
+          <div class="st-pane-head"><h2>Panel Settings</h2><p>Recolor the app and set your own background. Saved on this PC.</p></div>
+
+          <div class="st-editor">
+            <!-- Trim / accent colors -->
+            <div class="st-ecard st-ecard--wide">
+              <div class="st-ecard-h"><span class="st-ecard-t">App Trim Colors</span><span class="st-ecard-s">badges, titles, buttons &amp; glows</span></div>
+              <div class="st-inline">
+                <label class="st-swatch-lbl">Primary <span class="set-hint">(purple)</span> <input type="color" class="set-swatch" id="panelAccent" value="#b466ff"></label>
+                <label class="st-swatch-lbl">Secondary <span class="set-hint">(cyan)</span> <input type="color" class="set-swatch" id="panelAccent2" value="#22d3ee"></label>
+              </div>
+            </div>
+
+            <!-- Active row (lightning bolt) -->
+            <div class="st-ecard">
+              <div class="st-ecard-h"><span class="st-ecard-t">Active Row Bolt</span><span class="st-ecard-s">solid fill of the selected menu row</span></div>
+              <div class="st-inline">
+                <label class="st-swatch-lbl">Fill color <input type="color" class="set-swatch" id="panelNavActive" value="#b466ff"></label>
+              </div>
+            </div>
+
+            <!-- Nav hover -->
+            <div class="st-ecard">
+              <div class="st-ecard-h"><span class="st-ecard-t">Menu Hover</span><span class="st-ecard-s">when hovering a sidebar row</span></div>
+              <div class="st-inline">
+                <label class="st-swatch-lbl">Highlight <input type="color" class="set-swatch" id="panelHoverBg" value="#2a2340"></label>
+                <label class="st-swatch-lbl">Text/icon <input type="color" class="set-swatch" id="panelHoverText" value="#ffffff"></label>
+              </div>
+            </div>
+
+            <!-- Surfaces -->
+            <div class="st-ecard st-ecard--wide">
+              <div class="st-ecard-h"><span class="st-ecard-t">Panel Backgrounds</span><span class="st-ecard-s">the grey bars around the app</span></div>
+              <div class="st-inline">
+                <label class="st-swatch-lbl">Sidebar <input type="color" class="set-swatch" id="panelSidebarBg" value="#08080c"></label>
+                <label class="st-swatch-lbl">Top bar <input type="color" class="set-swatch" id="panelTopbarBg" value="#08080c"></label>
+                <label class="st-swatch-lbl">Bottom bar <input type="color" class="set-swatch" id="panelBottombarBg" value="#0a0a0e"></label>
+              </div>
+            </div>
+
+            <!-- Background media -->
+            <div class="st-ecard">
+              <div class="st-ecard-h"><span class="st-ecard-t">App Background</span><span class="st-ecard-s">image, GIF or video</span></div>
+              <div class="st-inline">
+                <button class="set-btn set-btn-primary" id="panelBgPick">🖼️ Choose Media</button>
+                <button class="set-btn" id="panelBgClear">Use Default</button>
+              </div>
+              <input type="file" id="panelBgFile" accept="image/*,video/*" hidden />
+              <div class="set-hint" id="panelBgName" style="margin-top:8px;">Default Endless background</div>
+            </div>
+
+            <!-- Welcome sound -->
+            <div class="st-ecard">
+              <div class="st-ecard-h"><span class="st-ecard-t">Welcome Sound</span><span class="st-ecard-s">plays when the app opens</span></div>
+              <div class="st-inline">
+                <button class="set-btn set-btn-primary" id="panelWelcomePick">🔊 Choose Welcome Sound</button>
+              </div>
+              <div class="set-hint" id="panelWelcomeName" style="margin-top:8px;">Default Endless welcome sound</div>
+            </div>
+
+            <!-- Reset -->
+            <div class="st-ecard st-ecard--wide st-account">
+              <div class="st-account-info"><span class="st-account-meta">Changes save automatically on this device.</span></div>
+              <button class="set-btn set-btn-danger" id="panelReset">↺ Reset to Default</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ AUDIO (blank stub) ═══ -->
+        <div class="st-view hidden" id="stAudio">
+          <button class="st-back" data-back>‹ Settings</button>
+          <div class="st-stub st-stub--audio">
+            <div class="st-stub-ico">🎧</div>
+            <div class="st-stub-title">Audio Settings</div>
+            <div class="st-stub-sub">Devices, routing &amp; monitoring preferences — landing here soon.</div>
+            <span class="st-stub-tag">Coming soon</span>
+          </div>
+        </div>
+
+        <!-- ═══ PROFILE editor ═══ -->
+        <div class="st-view hidden" id="stProfile">
+          <button class="st-back" data-back>‹ Settings</button>
+
+          <div class="st-profile-split">
+
+            <!-- LEFT: editor controls -->
+            <div class="st-editor">
+
+              <div class="st-ecard">
+                <div class="st-ecard-h"><span class="st-ecard-t">Username</span><span class="st-ecard-s">changes your login too</span></div>
+                <input type="text" class="set-text-input" id="setUsernameInput" placeholder="Your username" maxlength="24" autocomplete="off" />
+                <!-- appears only when the name is changed -->
+                <div class="st-rename hidden" id="setRenameConfirm">
+                  <input type="password" class="set-text-input" id="setRenamePass" placeholder="Enter your password to confirm" autocomplete="current-password" />
+                  <div class="st-inline">
+                    <button class="set-btn set-btn-primary" id="setRenameBtn">✓ Confirm Change</button>
+                    <button class="set-btn" id="setRenameCancel">Cancel</button>
+                  </div>
+                </div>
+                <div class="st-rename-msg hidden" id="setRenameMsg"></div>
+              </div>
+
+              <div class="st-ecard">
+                <div class="st-ecard-h"><span class="st-ecard-t">Bio</span></div>
+                <input type="text" class="set-text-input" id="setBioInput" placeholder="Write a short bio…" maxlength="120" />
+                <div class="st-inline">
+                  <label class="set-toggle"><input type="checkbox" id="setBioNeon"> <span>Neon glow text</span></label>
+                  <label class="st-swatch-lbl">Text color <input type="color" class="set-swatch" id="setBioColor" value="#ffffff"></label>
+                </div>
+              </div>
+
+              <div class="st-ecard">
+                <div class="st-ecard-h"><span class="st-ecard-t">Banner</span><span class="st-ecard-s">top of the card</span></div>
+                <div class="st-inline">
+                  <button class="set-btn set-btn-primary" id="setBannerPick">📷 Upload Image</button>
+                  <button class="set-btn" id="setBannerClear">Clear</button>
+                </div>
+                <div class="st-inline">
+                  <div class="set-seg" id="setBannerType">
+                    <button class="set-seg-opt active" data-bannertype="solid">Solid</button>
+                    <button class="set-seg-opt" data-bannertype="gradient">Gradient</button>
+                  </div>
+                  <input type="color" class="set-swatch" id="setBannerColor1" value="#b466ff" title="Color 1">
+                  <input type="color" class="set-swatch hidden" id="setBannerColor2" value="#22d3ee" title="Color 2">
+                </div>
+              </div>
+
+              <div class="st-ecard">
+                <div class="st-ecard-h"><span class="st-ecard-t">Card Background</span><span class="st-ecard-s">behind name &amp; bio</span></div>
+                <div class="st-inline">
+                  <div class="set-seg" id="setCardType">
+                    <button class="set-seg-opt active" data-cardtype="solid">Solid</button>
+                    <button class="set-seg-opt" data-cardtype="gradient">Gradient</button>
+                  </div>
+                  <input type="color" class="set-swatch" id="setCardColor1" value="#14141a" title="Color 1">
+                  <input type="color" class="set-swatch hidden" id="setCardColor2" value="#1c1c24" title="Color 2">
+                </div>
+                <div class="st-inline">
+                  <button class="set-btn set-btn-primary" id="setAnimOpen">✨ Add Profile Animations</button>
+                </div>
+              </div>
+
+              <div class="st-ecard">
+                <div class="st-ecard-h"><span class="st-ecard-t">Card Border</span></div>
+                <div class="st-inline">
+                  <label class="set-toggle"><input type="checkbox" id="setBorderOn"> <span>Neon border</span></label>
+                  <label class="st-swatch-lbl">Color <input type="color" class="set-swatch" id="setBorderColor" value="#b466ff"></label>
+                </div>
+              </div>
+
+              <div class="st-ecard">
+                <div class="st-ecard-h"><span class="st-ecard-t">Status</span></div>
+                <div class="set-seg set-seg-wide" id="setStatusSeg">
+                  <button class="set-seg-opt" data-status="online"><span class="pc-so-dot online"></span> Online</button>
+                  <button class="set-seg-opt" data-status="idle"><span class="pc-so-dot idle"></span> Idle</button>
+                  <button class="set-seg-opt" data-status="dnd"><span class="pc-so-dot dnd"></span> DND</button>
+                  <button class="set-seg-opt" data-status="offline"><span class="pc-so-dot offline"></span> Offline</button>
+                </div>
+              </div>
+
+              <div class="st-ecard st-account">
+                <div class="st-account-info">
+                  <button class="set-link" id="setRemovePfp">Remove photo</button>
+                  <span class="st-account-meta">Signed in · <span id="setStatus">Active</span> · <span id="setVer">v1.0.3</span></span>
+                </div>
+                <button class="set-btn set-btn-danger" id="setLogout">Log Out</button>
+              </div>
+
+            </div>
+
+            <!-- RIGHT: tall vertical live profile card -->
+            <div class="st-preview-col">
+              <div class="st-preview-label">Live Preview</div>
+              <div class="pc-card pc-card--hero" id="setPreviewCard">
+                <div class="pc-banner" id="setPreviewBanner">
+                  <button class="pc-banner-edit" id="setBannerPick2">📷 Banner</button>
+                </div>
+                <div class="pc-avatar-wrap">
+                  <button class="pc-avatar" id="setPfp" title="Change your picture">
+                    <span class="pc-avatar-letter" id="setPfpLetter">?</span>
+                    <span class="set-pfp-cam">📷</span>
+                  </button>
+                  <span class="pc-status-dot" id="setPreviewStatus"></span>
+                </div>
+                <div class="pc-body">
+                  <div class="pc-name" id="setPreviewName">—</div>
+                  <span class="set-plan-pill" id="setPlan">Free</span>
+                  <div class="pc-bio" id="setPreviewBio"></div>
+                  <div class="pc-divider"></div>
+                  <div class="pc-section-label">Status</div>
+                  <div class="pc-status-mini" id="setPreviewStatusText"><span class="pc-so-dot online"></span> Online</div>
+                  <div class="pc-section-label" style="margin-top:14px;">Endless Member</div>
+                  <div class="pc-meta-row">Free plan · Endless Voice &amp; Video</div>
+                </div>
+              </div>
+              <input type="file" id="setPfpFile" accept="image/*" hidden />
+              <input type="file" id="setBannerFile" accept="image/*" hidden />
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── XBOX/PC TROLLING PAGE ── -->
+    <section class="page" id="page-extratrolls">
+
+      <div class="mov-header page-head">
+        <div class="mov-title">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);">
+            <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/>
+          </svg>
+          Xbox/PC Trolling
+        </div>
+        <div class="mov-sub">Connect your Xbox token, load your party, and mess with it. Lock people in, ghost talk, spoof your status — all against your own session.</div>
+      </div>
+
+      <!-- ── Auth row ── -->
+      <div class="xt-auth-row">
+        <div class="xt-auth-field">
+          <label class="xt-label">Endless API Key</label>
+          <input type="password" id="xtApiKey" class="xt-input" placeholder="Your Endless Engine key…" autocomplete="off" />
+        </div>
+        <div class="xt-auth-field xt-auth-field--grow">
+          <label class="xt-label">Xbox Token (XBL3.0 x=uhs;...)</label>
+          <input type="password" id="xtXboxToken" class="xt-input" placeholder="XBL3.0 x=uhs;TOKEN…" autocomplete="off" />
+        </div>
+        <button class="xt-auth-btn" id="xtConnectBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Connect
+        </button>
+      </div>
+      <div class="xt-status-bar" id="xtStatusBar">
+        <span class="xt-status-dot" id="xtStatusDot"></span>
+        <span id="xtStatusText">Not connected — enter your keys above.</span>
+      </div>
+
+      <!-- ── Action buttons ── -->
+      <div class="xt-actions-wrap" id="xtActionsWrap">
+        <div class="section-title">Party Actions</div>
+        <div class="xt-actions">
+          <button class="xt-action-btn" id="xtRefresh" title="Refresh party">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Refresh Party
+          </button>
+          <button class="xt-action-btn xt-btn--cyan" id="xtGhostTalk" title="Ghost Talk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+            Ghost Talk
+          </button>
+          <button class="xt-action-btn xt-btn--red" id="xtStopGhost" title="Stop Ghost Talk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/></svg>
+            Stop Ghost
+          </button>
+          <button class="xt-action-btn xt-btn--amber" id="xtConnecting" title="Appear Connecting">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Appear Connecting
+          </button>
+          <button class="xt-action-btn xt-btn--red" id="xtDisconnected" title="Appear Disconnected">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18.36" y1="5.64" x2="5.64" y2="18.36"/><path d="M1 6l4 4 4-4M1 10l4-4"/><path d="M23 18l-4-4-4 4M23 14l-4 4"/></svg>
+            Appear Disconnected
+          </button>
+          <button class="xt-action-btn xt-btn--purple" id="xtUnjoinable" title="Make Unkickable">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Make Unkickable
+          </button>
+          <button class="xt-action-btn xt-btn--red" id="xtLockParty" title="Lock Everyone in Party — no one can leave">
+            <svg class="xt-ic-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg>
+            <svg class="xt-ic-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 8-4.9"/></svg>
+            <span id="xtLockPartyLabel">Lock Party</span>
+          </button>
+          <button class="xt-action-btn xt-btn--amber" id="xtCloseParty" title="Close Party — block new people from joining">
+            <svg class="xt-ic-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg>
+            <svg class="xt-ic-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span id="xtClosePartyLabel">Close Party</span>
+          </button>
+          <button class="xt-action-btn xt-btn--green" id="xtCleanRinse" title="Clean & Rinse (reset everything)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Clean &amp; Rinse
+          </button>
+        </div>
+        <div class="xt-hint">Lock Party and Close Party toggle back off each time you click again. You can also lock in just one person at a time from their card below.</div>
+      </div>
+
+      <!-- ── Party display ── -->
+      <div class="xt-party-wrap" id="xtPartyWrap">
+        <div class="section-title">Party <span class="xt-member-count" id="xtMemberCount"></span></div>
+        <div class="xt-party-grid" id="xtPartyGrid">
+          <div class="xt-party-empty" id="xtPartyEmpty">Hit Refresh Party to load your lobby.</div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Voice Mods action bar (shown only on Voice Mods tab) -->
+  <div class="action-bar" id="actionBar">
+    <button class="action-btn" id="abClipLast" title="Clip Last Few Seconds">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14.5"/>
+      </svg>
+      <span>Clip Last Few Seconds</span>
+    </button>
+
+    <button class="action-btn" id="abNoiseSupp" title="Noise Suppression">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12h3l3-8 4 16 3-8h5"/>
+      </svg>
+      <span>Noise Suppress</span>
+    </button>
+
+    <button class="action-btn" id="abMute" title="Mute Mic">
+      <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+      </svg>
+      <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="1" y1="1" x2="23" y2="23"/>
+        <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/>
+        <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/>
+        <line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+      </svg>
+      <span>Mute Mic</span>
+    </button>
+
+    <button class="action-btn record-btn" id="abRecord" title="Record PC Audio">
+      <svg class="icon-record" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+      <svg class="icon-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+      <span id="abRecordLabel">Record</span>
+      <span class="record-timer" id="recordTimer"></span>
+    </button>
+
+    <button class="action-btn" id="abMonitor" title="Mic Monitor — hear yourself">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+      </svg>
+      <span>Mic Monitor</span>
+    </button>
+
+    <button class="action-btn fix-btn" id="abFixMonitor" title="Fix double monitor / echo (disables Windows 'Listen to this device')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+      <span>Fix Double Monitor</span>
+    </button>
+
+    <label class="action-btn ab-duck" title="Music (Musicboard + Web Audio) dips automatically while your mic hears you talking">
+      <span>Auto Music Turn Down When Talking:</span>
+      <input type="checkbox" id="musicAutoDuck" checked />
+      <span class="ab-switch" aria-hidden="true"></span>
+    </label>
+  </div>
+
+    </div><!-- /.main-area -->
+  </div><!-- /.app-shell -->
+
+  <!-- Hidden status holder (kept for status updates, no visible bar) -->
+  <span id="statusText" style="display:none;">Ready</span>
+
+  <!-- Now-playing transport bar (slides up when a sound/song is playing) -->
+  <!-- One .transport-bar row is created per currently-playing sound (soundboard
+       or musicboard — both flow through the same playSound()/Transport code),
+       stacked here so several can play/pause/seek independently at once. -->
+  <div class="transport-stack" id="transportStack"></div>
+
+  <!-- "Let Others Hear My PC Audio" — app picker overlay -->
+  <div class="modal-backdrop hidden" id="pcShareModal">
+    <div class="modal pcshare-modal">
+      <div class="rec-modal-head">
+        <h3>Share PC Audio</h3>
+        <button class="rec-modal-close" id="pcShareX" title="Cancel">✕</button>
+      </div>
+      <p class="pcshare-sub">Pick what your friends hear through the cable. Your choice is saved for next time.</p>
+
+      <!-- My Mic — your own voice, independent of the PC-audio picks -->
+      <label class="pcshare-row pcshare-mic" id="pcShareMicRow">
+        <span class="pcshare-ic" style="--bic:#22d3ee"><i class="fa-solid fa-microphone"></i></span>
+        <span class="pcshare-txt">
+          <span class="pcshare-name">My Mic</span>
+          <span class="pcshare-desc" id="pcShareMicDesc">Your voice</span>
+        </span>
+        <span class="tb-switch pcshare-switch">
+          <input type="checkbox" id="pcShareMic" checked />
+          <span class="tb-switch-track"><span class="tb-switch-thumb"></span></span>
+        </span>
+      </label>
+
+      <!-- Master: everything -->
+      <label class="pcshare-row pcshare-all" id="pcShareAllRow">
+        <span class="pcshare-ic" style="--bic:#b466ff"><i class="fa-solid fa-volume-high"></i></span>
+        <span class="pcshare-txt">
+          <span class="pcshare-name">All PC Audio</span>
+          <span class="pcshare-desc">Share everything playing on your PC</span>
+        </span>
+        <span class="tb-switch pcshare-switch">
+          <input type="checkbox" id="pcShareAll" checked />
+          <span class="tb-switch-track"><span class="tb-switch-thumb"></span></span>
+        </span>
+      </label>
+
+      <div class="pcshare-divider"><span>or pick apps</span></div>
+
+      <!-- Per-app grid — populated + running-state marked by JS -->
+      <div class="pcshare-grid" id="pcShareGrid"></div>
+
+      <div class="pcshare-note" id="pcShareNote">
+        Per-app filtering rolls out with the native audio update — until then, turning the share on plays your full PC audio.
+      </div>
+
+      <div class="rec-modal-actions" style="justify-content:flex-end;margin-top:6px;">
+        <button class="btn-confirm" id="pcShareContinue">Continue &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Setup instructions modal -->
+  <div class="modal-backdrop hidden" id="setupModal">
+    <div class="modal setup-modal">
+      <button class="jv-back hidden" id="setupBack" data-jvback>‹ Back</button>
+      <div class="setup-header">
+        <div class="setup-title">How to Use Endless Mic</div>
+        <p class="setup-subtitle">Pick your platform and follow the steps. Always keep this app open while using it.</p>
+      </div>
+
+      <!-- Platform tab buttons -->
+      <div class="platform-tabs">
+        <button class="platform-tab active" data-platform="discord">
+          <!-- Font Awesome Free 6.5.1 - discord brand icon (CC BY 4.0) -->
+          <svg class="platform-icon" viewBox="0 0 640 512" fill="currentColor">
+            <path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"/>
+          </svg>
+          Discord
+        </button>
+        <button class="platform-tab" data-platform="xbox">
+          <!-- Font Awesome Free 6.5.1 - xbox brand icon (CC BY 4.0) -->
+          <svg class="platform-icon" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M369.9 318.2c44.3 54.3 64.7 98.8 54.4 118.7-7.9 15.1-56.7 44.6-92.6 55.9-29.6 9.3-68.4 13.3-100.4 10.2-38.2-3.7-76.9-17.4-110.1-39C93.3 445.8 87 438.3 87 423.4c0-29.9 32.9-82.3 89.2-142.1 32-33.9 76.5-73.7 81.4-72.6 9.4 2.1 84.3 75.1 112.3 109.5zM188.6 143.8c-29.7-26.9-58.1-53.9-86.4-63.4-15.2-5.1-16.3-4.8-28.7 8.1-29.2 30.4-53.5 79.7-60.3 122.4-5.4 34.2-6.1 43.8-4.2 60.5 5.6 50.5 17.3 85.4 40.5 120.9 9.5 14.6 12.1 17.3 9.3 9.9-4.2-11-.3-37.5 9.5-64 14.3-39 53.9-112.9 120.3-194.4zm311.6 63.5C483.3 127.3 432.7 77 425.6 77c-7.3 0-24.2 6.5-36 13.9-23.3 14.5-41 31.4-64.3 52.8C367.7 197 427.5 283.1 448.2 346c6.8 20.7 9.7 41.1 7.4 52.3-1.7 8.5-1.7 8.5 1.4 4.6 6.1-7.7 19.9-31.3 25.4-43.5 7.4-16.2 15-40.2 18.6-58.7 4.3-22.5 3.9-70.8-.8-93.4zM141.3 43C189 40.5 251 77.5 255.6 78.4c.7.1 10.4-4.2 21.6-9.7 63.9-31.1 94-25.8 107.4-25.2-63.9-39.3-152.7-50-233.9-11.7-23.4 11.1-24 11.9-9.4 11.2z"/>
+          </svg>
+          Xbox
+        </button>
+        <button class="platform-tab" data-platform="windows">
+          <!-- Windows logo SVG -->
+          <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+          </svg>
+          Windows
+        </button>
+        <button class="platform-tab" data-platform="snapchat">
+          <!-- Font Awesome Free 6.5.1 - snapchat brand icon (CC BY 4.0) -->
+          <svg class="platform-icon" viewBox="0 0 512 512" fill="currentColor">
+            <path d="M496.926,366.6c-3.373-9.176-9.8-14.086-17.112-18.153-1.376-.806-2.641-1.451-3.72-1.947-2.182-1.128-4.414-2.22-6.634-3.373-22.8-12.09-40.609-27.341-52.959-45.42a102.889,102.889,0,0,1-9.089-16.12c-1.054-3.013-1-4.724-.248-6.287a10.221,10.221,0,0,1,2.914-3.038c3.918-2.591,7.96-5.22,10.7-6.993,4.885-3.162,8.754-5.667,11.246-7.44,9.362-6.547,15.909-13.5,20-21.278a42.371,42.371,0,0,0,2.1-35.191c-6.2-16.318-21.613-26.449-40.287-26.449a55.543,55.543,0,0,0-11.718,1.24c-1.029.224-2.059.459-3.063.72.174-11.16-.074-22.94-1.079-34.534-3.522-40.758-17.794-62.123-32.674-79.16A130.167,130.167,0,0,0,344.4,432.469c-24.5-14.756-52.284-22.238-82.6-22.238-29.85,0-57.359,7.482-81.7,22.239a129.4,129.4,0,0,0-33.281,25.9c-14.9,17.038-29.148,38.4-32.67,79.161-1,11.594-1.24,23.374-1.079,34.534-1-.261-2.034-.5-3.063-.72a55.543,55.543,0,0,0-11.718-1.24c-18.673,0-34.114,10.131-40.293,26.449a42.386,42.386,0,0,0,2.086,35.191c4.091,7.774,10.639,14.731,20,21.278,2.492,1.773,6.361,4.278,11.246,7.44,2.641,1.71,6.51,4.222,10.3,6.734a10.706,10.706,0,0,1,3.311,3.3c.794,1.624.844,3.4-.323,6.535a102.02,102.02,0,0,1-8.834,15.65c-12.078,17.669-29.371,32.674-51.431,44.665-11.685,6.212-23.842,10.353-29.144,24.769-4,10.878-1.376,23.226,8.755,33.573a52.408,52.408,0,0,0,13.244,9.821,139.658,139.658,0,0,0,32.4,13.01,10.166,10.166,0,0,1,3.121,1.376c3.6,3.162,3.087,7.923,7.874,14.855a24.652,24.652,0,0,0,6.435,6.622c7.238,4.99,15.377,5.3,23.987,5.63,7.775.298,16.591.633,32.663,5.72,6.658,2.169,13.578,6.361,21.6,11.208,19.28,11.673,45.681,27.63,89.831,27.63s70.674-16.02,90.128-27.755c7.96-4.8,14.831-8.945,21.315-11.086,16.071-5.294,24.888-5.6,32.663-5.9,8.61-.335,16.749-.646,23.987-5.636a24.712,24.712,0,0,0,7.291-8.052c3.583-6.088,3.348-10.539,6.907-13.639a9.86,9.86,0,0,1,2.976-1.339A140.4,140.4,0,0,0,472.5,467.2a52.323,52.323,0,0,0,13.752-10.29l.124-.149c9.541-10.166,11.965-22.128,8.026-32.6Z"/>
+          </svg>
+          Snapchat Web
+        </button>
+        <button class="platform-tab" data-platform="telegram">
+          <!-- Font Awesome Free 6.5.1 - telegram brand icon (CC BY 4.0) -->
+          <svg class="platform-icon" viewBox="0 0 496 512" fill="currentColor">
+            <path d="M248,8C111.033,8,0,119.033,0,256S111.033,504,248,504,496,392.967,496,256,384.967,8,248,8ZM362.952,176.66c-3.732,39.215-19.881,134.378-28.1,178.3-3.476,18.584-10.322,24.816-16.948,25.425-14.4,1.326-25.338-9.517-39.287-18.661-21.827-14.308-34.158-23.215-55.346-37.177-24.485-16.135-8.612-25,5.342-39.5,3.652-3.793,67.107-61.51,68.335-66.746.153-.655.3-3.1-1.154-4.384s-3.59-.849-5.135-.5q-3.283.746-104.608,69.142-14.845,10.194-26.894,9.934c-8.855-.191-25.888-5.006-38.551-9.123-15.531-5.048-27.875-7.717-26.8-16.291q.84-6.7,18.45-13.7,108.446-47.248,144.628-62.3c68.872-28.647,83.183-33.623,92.511-33.789,2.052-.034,6.639.474,9.61,2.885a10.452,10.452,0,0,1,3.53,6.716A43.765,43.765,0,0,1,362.952,176.66Z"/>
+          </svg>
+          Telegram Web
+        </button>
+        <button class="platform-tab" data-platform="google">
+          <!-- Font Awesome Free 6.5.1 - google brand icon (CC BY 4.0) -->
+          <svg class="platform-icon" viewBox="0 0 488 512" fill="currentColor">
+            <path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"/>
+          </svg>
+          Google
+        </button>
+      </div>
+
+      <!-- Platform content panels -->
+      <div class="platform-panels">
+
+        <div class="platform-content active" id="platform-discord">
+          <div class="setup-steps">
+            <div class="setup-step">
+              <div class="step-num">1</div>
+              <div class="step-body">Keep <strong>Endless Voice &amp; Soundboard open</strong> — it must be running for your voice and sounds to route through.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">2</div>
+              <div class="step-body">In Discord, open <strong>User Settings</strong> (gear icon bottom-left) → <strong>Voice &amp; Video</strong></div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">3</div>
+              <div class="step-body">Under <strong>Input Device</strong>, select <em>CABLE Output (VB-Audio Virtual Cable)</em></div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">4</div>
+              <div class="step-body">Turn <strong>OFF</strong> Discord's noise suppression (Krisp) — our built-in one is better and won't double-process your voice.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">5</div>
+              <div class="step-body">Pick a voice mod or add sounds to the soundboard — everyone in your call will hear them instantly.</div>
+            </div>
+          </div>
+          <div class="setup-tip">
+            <strong>Tip:</strong> Set Input Sensitivity to manual and turn it all the way up so Discord doesn't gate your soundboard sounds.
+          </div>
+        </div>
+
+        <div class="platform-content" id="platform-xbox">
+          <div class="setup-steps">
+            <div class="setup-step">
+              <div class="step-num">1</div>
+              <div class="step-body">Keep <strong>Endless Voice &amp; Soundboard open</strong> — it must be running for audio to route through.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">2</div>
+              <div class="step-body">Press <strong>Win + G</strong> to open Xbox Game Bar → click the <strong>Settings</strong> (gear) icon.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">3</div>
+              <div class="step-body">Go to <strong>Audio</strong> tab → under <strong>Microphone</strong>, select <em>CABLE Output (VB-Audio Virtual Cable)</em></div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">4</div>
+              <div class="step-body">For <strong>Xbox party chat</strong> on PC via the Xbox app — open the Xbox app → Settings → Audio → set Microphone to <em>CABLE Output</em></div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">5</div>
+              <div class="step-body">Join a party or start a game — your voice mods and soundboard sounds will come through as your mic.</div>
+            </div>
+          </div>
+          <div class="setup-tip">
+            <strong>Note:</strong> On actual Xbox console you can't change this — this only works for Xbox party chat through the PC Xbox app or Game Bar.
+          </div>
+        </div>
+
+        <div class="platform-content" id="platform-windows">
+          <div class="setup-steps">
+            <div class="setup-step">
+              <div class="step-num">1</div>
+              <div class="step-body">Keep <strong>Endless Voice &amp; Soundboard open</strong> — it must be running for audio to route through.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">2</div>
+              <div class="step-body">Open Windows <strong>Settings</strong> → <strong>System</strong> → <strong>Sound</strong> → scroll down to <strong>Input</strong> and set it to <em>CABLE Output (VB-Audio Virtual Cable)</em></div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">3</div>
+              <div class="step-body">This sets the <strong>system-wide default mic</strong> — any app that uses your mic (browser, Teams, Meet, etc.) will now pick up your processed voice and soundboard.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">4</div>
+              <div class="step-body">Set your <strong>real mic</strong> in the Input dropdown inside this app so we can capture your actual voice.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">5</div>
+              <div class="step-body">Use <strong>Mic Monitor</strong> toggle to hear yourself — handy to verify your voice mod is working before a call.</div>
+            </div>
+          </div>
+          <div class="setup-tip">
+            <strong>Tip:</strong> You can also right-click the speaker icon in the taskbar → <em>Open Sound settings</em> → change Input there. Same thing, fewer clicks.
+          </div>
+        </div>
+
+        <div class="platform-content" id="platform-snapchat">
+          <div class="setup-steps">
+            <div class="setup-step">
+              <div class="step-num">1</div>
+              <div class="step-body">Keep <strong>Endless Voice &amp; Soundboard open</strong> — it must be running for your voice and sounds to route through.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">2</div>
+              <div class="step-body">Snapchat has <strong>no in-app mic picker</strong> — it uses whatever your <strong>browser</strong> is allowed to use. Open <a href="https://web.snapchat.com" target="_blank" rel="noopener">web.snapchat.com</a> in <strong>Chrome or Edge</strong>.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">3</div>
+              <div class="step-body">Click the <strong>🔒 padlock</strong> (or camera/mic icon) in the address bar → <strong>Site settings</strong> → set <strong>Microphone</strong> to <em>CABLE Output (VB-Audio Virtual Cable)</em>.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">4</div>
+              <div class="step-body">If it's not listed there, set it as your <strong>Windows default mic</strong> first (see the <strong>Windows</strong> tab), then reload Snapchat and re-allow the mic.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">5</div>
+              <div class="step-body">Start a <strong>call or voice note</strong> — your voice mods and soundboard sounds go through as your mic.</div>
+            </div>
+          </div>
+          <div class="setup-tip">
+            <strong>Note:</strong> The Snapchat <em>phone app</em> can't use VB-Cable — only <strong>Snapchat Web</strong> on your PC works with a virtual mic.
+          </div>
+        </div>
+
+        <div class="platform-content" id="platform-telegram">
+          <div class="setup-steps">
+            <div class="setup-step">
+              <div class="step-num">1</div>
+              <div class="step-body">Keep <strong>Endless Voice &amp; Soundboard open</strong> — it must be running for audio to route through.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">2</div>
+              <div class="step-body">Open <a href="https://web.telegram.org" target="_blank" rel="noopener">web.telegram.org</a> in <strong>Chrome or Edge</strong> (the <em>Telegram Web A / K</em> versions support mic selection best).</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">3</div>
+              <div class="step-body">Start or join a <strong>call</strong>, then open the call's <strong>Settings / gear</strong> → under <strong>Microphone</strong>, choose <em>CABLE Output (VB-Audio Virtual Cable)</em>.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">4</div>
+              <div class="step-body">If no picker appears, click the <strong>🔒 padlock</strong> in the address bar → <strong>Site settings</strong> → <strong>Microphone</strong> → <em>CABLE Output</em>, then reload.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">5</div>
+              <div class="step-body">Talk or fire soundboard sounds — everyone on the call hears your processed voice.</div>
+            </div>
+          </div>
+          <div class="setup-tip">
+            <strong>Tip:</strong> The <strong>Telegram Desktop app</strong> also has a mic picker: Settings → <em>Voice &amp; Video</em> → Input device → <em>CABLE Output</em>. Same idea as Web.
+          </div>
+        </div>
+
+        <div class="platform-content" id="platform-google">
+          <div class="setup-steps">
+            <div class="setup-step">
+              <div class="step-num">1</div>
+              <div class="step-body">Keep <strong>Endless Voice &amp; Soundboard open</strong> — it must be running for audio to route through.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">2</div>
+              <div class="step-body">Works for anything Google in the browser — <strong>Google Meet, Voice, Chat, YouTube</strong>, or the <em>mic button</em> in Google Search. Use <strong>Chrome or Edge</strong>.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">3</div>
+              <div class="step-body">In <strong>Google Meet</strong>: click the <strong>⋮ three dots</strong> → <strong>Settings</strong> → <strong>Audio</strong> → set <strong>Microphone</strong> to <em>CABLE Output (VB-Audio Virtual Cable)</em>.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">4</div>
+              <div class="step-body">For other Google sites: click the <strong>🔒 padlock</strong> in the address bar → <strong>Site settings</strong> → <strong>Microphone</strong> → <em>CABLE Output</em>, then reload the page.</div>
+            </div>
+            <div class="setup-step">
+              <div class="step-num">5</div>
+              <div class="step-body">Join your meeting or start talking — your voice mods and soundboard route in as your mic.</div>
+            </div>
+          </div>
+          <div class="setup-tip">
+            <strong>Tip:</strong> Setting <em>CABLE Output</em> as your <strong>Windows default mic</strong> (see the Windows tab) makes it the auto-pick across every Google service — no per-site setup.
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-confirm" id="setupClose">Got it</button>
+      </div>
+    </div>
+    <!-- Jarvis companion panel — sits BESIDE the modal (its own column) so his
+         speech caption never lengthens the platform guide -->
+    <div class="setup-jarvis-panel hidden" id="setupJarvisPanel">
+      <canvas class="jv-orb-canvas jv-orb-sm" id="jvCanvasSetup" width="150" height="150"></canvas>
+      <div class="jv-caption jv-caption-sm" id="setupCaption"></div>
+    </div>
+  </div>
+
+  <!-- Save Voice Mod modal -->
+  <div class="modal-backdrop hidden" id="saveModModal">
+    <div class="modal">
+      <h3>Save Voice Mod</h3>
+      <div class="modal-field">
+        <label>Icon</label>
+        <div class="emoji-row" id="saveModEmojiRow"></div>
+      </div>
+      <div class="modal-field">
+        <label>Name</label>
+        <input type="text" id="saveModName" placeholder="My Voice Mod" maxlength="20" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="saveModCancel">Cancel</button>
+        <button class="btn-confirm" id="saveModConfirm">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement / News popup (shown on startup from news.json) -->
+  <div class="modal-backdrop hidden" id="newsModal">
+    <div class="modal news-modal">
+      <div class="news-glow" id="newsGlow"></div>
+      <div class="news-badge">📣 Announcement</div>
+      <h3 class="news-title" id="newsTitle">What's New</h3>
+      <p class="news-body" id="newsBody"></p>
+      <ul class="news-bullets" id="newsBullets"></ul>
+      <div class="modal-actions">
+        <button class="btn-confirm news-ok" id="newsClose">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LOGIN / REGISTER OVERLAY (shows after the announcement) ── -->
+  <div class="auth-backdrop hidden" id="authModal">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="auth-logo">EV</span>
+        <div>
+          <div class="auth-brand-name">Endless <span>Voice &amp; Video</span></div>
+          <div class="auth-brand-sub">Sign in to your free account</div>
+        </div>
+      </div>
+
+      <!-- tab switch -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="authTabLogin">Log In</button>
+        <button class="auth-tab" id="authTabReg">Register</button>
+      </div>
+
+      <div class="auth-err hidden" id="authErr"></div>
+
+      <div class="auth-field">
+        <label>Username</label>
+        <input type="text" id="authUser" placeholder="your username" autocomplete="username" maxlength="24" />
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" id="authPass" placeholder="your password" autocomplete="current-password" />
+      </div>
+
+      <label class="auth-remember"><input type="checkbox" id="authRemember" checked /> <span>Remember me on this device</span></label>
+
+      <button class="auth-submit" id="authSubmit">Log In</button>
+      <button class="auth-skip" id="authSkip">Skip for now — continue as guest</button>
+      <div class="auth-note" id="authNote">Free forever — no card, no email. Just pick a username.</div>
+    </div>
+  </div>
+
+  <!-- ── PAYWALL OVERLAY (un-closeable; only shows when admin turns Paid Mode ON and the user isn't marked paid) ── -->
+  <div class="paywall-backdrop hidden" id="paywallModal">
+    <div class="paywall-card">
+      <div class="paywall-glow"></div>
+      <div class="paywall-lock">🔒</div>
+      <h2 class="paywall-title">Endless <span>Pro</span> Required</h2>
+      <p class="paywall-body">Endless Voice &amp; Video has moved to Pro access. To keep using the app, unlock your account. Once your payment is confirmed, your access is restored automatically the next time you open the app — no reinstall needed.</p>
+      <div class="paywall-user" id="paywallUser"></div>
+      <a class="paywall-btn" id="paywallBtn" href="https://endless-engine.xyz/freedownloads.php" target="_blank" rel="noopener">Unlock Endless Pro</a>
+      <button class="paywall-recheck" id="paywallRecheck">I've paid — re-check my access</button>
+    </div>
+  </div>
+
+  <!-- ── SOCIAL OVERLAYS ── -->
+  <!-- Discord -->
+  <div class="soc-backdrop hidden" id="discordModal">
+    <div class="soc-card soc-card--discord">
+      <button class="soc-close" data-social-close>✕</button>
+      <div class="soc-glow"></div>
+      <div class="soc-banner soc-banner--discord"></div>
+      <div class="soc-logo soc-logo--discord">
+        <svg viewBox="0 0 640 512" fill="currentColor"><path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"/></svg>
+      </div>
+      <div class="soc-title">Official Endless Discord</div>
+      <div class="soc-sub">Join the community — updates, support, sound packs, and hang with everyone using Endless.</div>
+      <a class="soc-join soc-join--discord" href="https://discord.gg/fSJSfhghDg" target="_blank" rel="noopener">Join the Discord</a>
+    </div>
+  </div>
+  <!-- Instagram -->
+  <div class="soc-backdrop hidden" id="instaModal">
+    <div class="soc-card soc-card--insta">
+      <button class="soc-close" data-social-close>✕</button>
+      <div class="soc-glow"></div>
+      <div class="soc-banner soc-banner--insta"></div>
+      <div class="soc-logo soc-logo--insta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="soc-title">Official Endless Instagram</div>
+      <div class="soc-sub">Follow for drops, clips, sneak peeks, and behind-the-scenes on Endless Voice &amp; Video.</div>
+      <a class="soc-join soc-join--insta" href="https://ig.me/j/AbbgmYU2YLejnojc/" target="_blank" rel="noopener">Follow on Instagram</a>
+    </div>
+  </div>
+  <!-- ── JARVIS ASSISTANT overlay ── -->
+  <div class="jv-backdrop hidden" id="jarvisModal">
+    <div class="jv-modal">
+      <button class="jv-close" id="jarvisClose" title="Close">✕</button>
+      <canvas class="jv-orb-canvas" id="jarvisCanvasLg" width="260" height="260"></canvas>
+      <div class="jv-caption" id="jarvisCaption"></div>
+      <div class="jv-options">
+        <button class="jv-opt" data-jv="vb"><span class="jv-opt-ico">🔌</span><span>How to get VB Audio Cable</span></button>
+        <button class="jv-opt" data-jv="setup"><span class="jv-opt-ico">🛠️</span><span>How to set up</span></button>
+        <button class="jv-opt" data-jv="tut"><span class="jv-opt-ico">🎬</span><span>Where is a tutorial?</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── VB Audio Cable overlay ── -->
+  <div class="jv-backdrop hidden" id="vbModal">
+    <div class="jv-modal jv-modal--sm">
+      <button class="jv-back" data-jvback>‹ Back</button>
+      <button class="jv-close" id="vbClose" title="Close">✕</button>
+      <canvas class="jv-orb-canvas jv-orb-sm" id="jvCanvasVb" width="180" height="180"></canvas>
+      <div class="jv-caption jv-caption-sm" id="vbCaption"></div>
+      <div class="jv-sub-title">🔌 Get VB Audio Cable</div>
+      <p class="jv-sub-body">Download the VB-Cable driver below. Grab the <b>64-bit</b> or <b>ARM64</b> version to match your system — if the first install has issues, try the other one, then restart the app.</p>
+      <a class="jv-link-btn" href="https://vb-audio.com/Cable/" target="_blank" rel="noopener">↗ Open VB-Cable Download Page</a>
+    </div>
+  </div>
+
+  <!-- ── TUTORIAL video overlay ── -->
+  <div class="jv-backdrop hidden" id="tutModal">
+    <div class="jv-modal jv-modal--wide">
+      <button class="jv-back" data-jvback>‹ Back</button>
+      <button class="jv-close" id="tutClose" title="Close">✕</button>
+      <div class="jv-wide-head">
+        <canvas class="jv-orb-canvas jv-orb-sm" id="jvCanvasTut" width="150" height="150"></canvas>
+        <div>
+          <div class="jv-sub-title" style="margin-bottom:6px;">🎬 Tutorial &amp; Showcase</div>
+          <div class="jv-caption jv-caption-sm" id="tutCaption" style="text-align:left;margin:0;"></div>
+        </div>
+      </div>
+      <div class="jv-video" id="tutVideoBox">
+        <iframe id="tutIframe" src="" title="Endless tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="jv-sub-body">This video shows how to set up and use the Endless Voice &amp; Video studio editor. Press play in the box above to watch.</p>
+    </div>
+  </div>
+
+  <!-- ── WELCOME SOUND picker overlay ── -->
+  <div class="ws-backdrop hidden" id="wsModal">
+    <div class="ws-modal">
+      <div class="ws-head">
+        <div class="ws-title">🔊 Choose Welcome Sound</div>
+        <button class="ws-close" id="wsClose" title="Close">✕</button>
+      </div>
+      <div class="ws-body">
+        <div class="ws-col">
+          <div class="ws-col-label">Sound Effects</div>
+          <div class="ws-list" id="wsSfxList"></div>
+        </div>
+        <div class="ws-col">
+          <div class="ws-col-label">Text-To-Speech</div>
+          <div class="ws-list" id="wsTtsList"></div>
+        </div>
+      </div>
+      <div class="ws-foot">
+        <span class="ws-hint" id="wsHint">Pick a sound, then Confirm — it'll play once &amp; become your launch sound.</span>
+        <button class="set-btn set-btn-primary" id="wsConfirm" disabled>✓ Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── success toast (top-right, 5s theme-color countdown) ── -->
+  <div class="ev-toast hidden" id="evToast">
+    <span class="ev-toast-ico" id="evToastIco">✓</span>
+    <span class="ev-toast-msg" id="evToastMsg">Sound Changed Successfully</span>
+    <div class="ev-toast-bar" id="evToastBar"></div>
+  </div>
+
+  <!-- ── PROFILE CARD OVERLAY (opens when you click your sidebar profile) ── -->
+  <div class="pc-backdrop hidden" id="profileCardModal">
+    <div class="pc-card" id="pcCard">
+      <button class="pc-close" id="pcClose" title="Close">✕</button>
+      <!-- hero banner -->
+      <div class="pc-banner" id="pcBanner">
+        <button class="pc-banner-edit" id="pcBannerEdit" title="Change banner">📷 Banner</button>
+      </div>
+      <!-- avatar -->
+      <div class="pc-avatar-wrap">
+        <button class="pc-avatar" id="pcAvatar" title="Change picture">
+          <span class="pc-avatar-letter" id="pcAvatarLetter">?</span>
+        </button>
+        <span class="pc-status-dot" id="pcStatusDot"></span>
+      </div>
+      <!-- body -->
+      <div class="pc-body">
+        <div class="pc-name" id="pcName">—</div>
+        <div class="pc-plan-tag" id="pcPlan">Free plan</div>
+        <div class="pc-bio" id="pcBio"></div>
+        <div class="pc-divider"></div>
+        <div class="pc-section-label">Status</div>
+        <div class="pc-status-row" id="pcStatusRow">
+          <button class="pc-status-opt" data-status="online"  title="Online"><span class="pc-so-dot online"></span> Online</button>
+          <button class="pc-status-opt" data-status="idle"    title="Idle"><span class="pc-so-dot idle"></span> Idle</button>
+          <button class="pc-status-opt" data-status="dnd"     title="Do Not Disturb"><span class="pc-so-dot dnd"></span> Do Not Disturb</button>
+          <button class="pc-status-opt" data-status="offline" title="Invisible / Offline"><span class="pc-so-dot offline"></span> Offline</button>
+        </div>
+        <button class="pc-edit-btn" id="pcEditProfile">✎ Edit Profile in Settings</button>
+        <button class="pc-edit-btn pc-logout-btn" id="pcLogout">⎋ Log Out</button>
+      </div>
+      <input type="file" id="pcBannerFile" accept="image/*" hidden />
+      <input type="file" id="pcAvatarFile" accept="image/*" hidden />
+    </div>
+  </div>
+
+  <!-- ── PROFILE ANIMATIONS overlay ── -->
+  <div class="anim-backdrop hidden" id="animModal">
+    <div class="anim-modal">
+      <div class="anim-head">
+        <div class="anim-title">✨ Profile Animations</div>
+        <div class="anim-controls">
+          <label class="anim-color-lbl" title="Animation color">
+            <span class="anim-color-circle" id="animColorCircle"></span>
+            <input type="color" id="animColor" value="#b466ff">
+          </label>
+          <label class="set-toggle"><input type="checkbox" id="animNeon"> <span>Neon glow</span></label>
+          <button class="anim-close" id="animClose">✕</button>
+        </div>
+      </div>
+      <div class="anim-body">
+        <!-- LEFT: animation squares -->
+        <div class="anim-grid" id="animGrid">
+          <button class="anim-sq" data-anim="none"><div class="anim-sq-prev anim-none">∅</div><span>None</span></button>
+          <button class="anim-sq" data-anim="bubbles"><div class="anim-sq-prev" data-fx="bubbles"></div><span>Bubbles</span></button>
+          <button class="anim-sq" data-anim="smoke"><div class="anim-sq-prev" data-fx="smoke"></div><span>Smoke</span></button>
+          <button class="anim-sq" data-anim="lightning"><div class="anim-sq-prev" data-fx="lightning"></div><span>Lightning</span></button>
+          <button class="anim-sq" data-anim="glitch"><div class="anim-sq-prev" data-fx="glitch"></div><span>Glitch</span></button>
+          <button class="anim-sq" data-anim="stars"><div class="anim-sq-prev" data-fx="stars"></div><span>Stars</span></button>
+          <button class="anim-sq" data-anim="shapes"><div class="anim-sq-prev" data-fx="shapes"></div><span>Shapes</span></button>
+          <button class="anim-sq" data-anim="confetti"><div class="anim-sq-prev" data-fx="confetti"></div><span>Confetti</span></button>
+        </div>
+        <!-- RIGHT: live card preview -->
+        <div class="anim-preview">
+          <div class="anim-preview-lbl">Preview</div>
+          <div class="pc-card pc-card--hero" id="animPreviewCard">
+            <div class="pc-banner" id="animPreviewBanner"></div>
+            <div class="pc-avatar-wrap">
+              <span class="pc-avatar" id="animPreviewAvatar"><span class="pc-avatar-letter" id="animPreviewAvatarLetter">?</span></span>
+              <span class="pc-status-dot" id="animPreviewStatus"></span>
+            </div>
+            <div class="pc-body">
+              <div class="pc-name" id="animPreviewName">—</div>
+              <span class="set-plan-pill" id="animPreviewPlan">Free</span>
+              <div class="pc-bio" id="animPreviewBio"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anim-foot">
+        <span class="anim-hint" id="animHint">Hover a style to preview, click to apply.</span>
+        <button class="set-btn set-btn-primary" id="animDone">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit (rename / change icon) modal -->
+  <div class="modal-backdrop hidden" id="editModal">
+    <div class="modal">
+      <h3>Edit</h3>
+      <div class="modal-field">
+        <label>Icon</label>
+        <div class="emoji-row" id="editEmojiRow"></div>
+      </div>
+      <div class="modal-field">
+        <label>Name</label>
+        <input type="text" id="editName" placeholder="Name" maxlength="30" />
+      </div>
+
+      <!-- TTS-only: re-voice / re-text a speech clip -->
+      <div class="modal-field edit-tts hidden" id="editTtsSection">
+        <label>Speech Text</label>
+        <textarea id="editTtsText" class="tts-text" rows="2" placeholder="What the voice says…" maxlength="900"></textarea>
+        <label style="margin-top:10px;">Voice</label>
+        <input type="text" id="editTtsSearch" class="tts-voice-search" placeholder="Search a different voice…" autocomplete="off" />
+        <select id="editTtsVoice" class="tts-voice-select"></select>
+        <div class="tts-progress hidden" id="editTtsProgress" style="margin-top:10px;">
+          <div class="tts-progress-track"><div class="tts-progress-fill" id="editTtsProgFill"></div></div>
+          <span class="tts-progress-label" id="editTtsProgLabel">Generating… 0%</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" id="editCancel">Cancel</button>
+        <button class="btn-confirm edit-tts hidden" id="editTtsSaveNew" style="background:var(--bg4);">Save as New</button>
+        <button class="btn-confirm" id="editSave">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clip Last Few Seconds — duration picker (step 1, before the trim/save overlay) -->
+  <div class="modal-backdrop hidden" id="clipLastModal">
+    <div class="modal clip-last-modal">
+      <div class="rec-modal-head">
+        <h3>Clip Last Few Seconds</h3>
+        <button class="rec-modal-close" id="clipLastX" title="Close">✕</button>
+      </div>
+      <p class="clip-last-sub">Grab whatever you just said/played — mic and system audio both — then trim it before saving.</p>
+      <div class="clip-last-dial">
+        <span class="clip-last-big" id="clipLastVal">5</span><span class="clip-last-unit">sec</span>
+      </div>
+      <div class="modal-field">
+        <input type="range" id="clipLastSlider" class="mov-vol-slider clip-last-slider" min="5" max="60" step="1" value="5" />
+        <div class="clip-last-scale"><span>5s</span><span>60s (max)</span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="clipLastCancel">Cancel</button>
+        <button class="btn-confirm" id="clipLastContinue">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Recording modal -->
+  <div class="modal-backdrop hidden" id="saveRecModal">
+    <div class="modal rec-modal">
+      <div class="rec-modal-head">
+        <h3>Save Recording</h3>
+        <button class="rec-modal-close" id="recModalClose" title="Nevermind, close">✕</button>
+      </div>
+
+      <div class="rec-preview">
+        <button class="rec-play-btn" id="recPlayBtn" title="Preview trimmed selection">
+          <svg class="rec-ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="rec-ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        </button>
+        <span class="rec-preview-label" id="recPreviewLabel">Tap to preview your clip</span>
+      </div>
+
+      <!-- Waveform + trim handles -->
+      <div class="modal-field">
+        <div class="rec-field-head"><label>Trim</label><span class="trim-readout" id="trimReadout"></span></div>
+        <div class="waveform-wrap" id="waveformWrap">
+          <canvas id="waveformCanvas" class="waveform-canvas"></canvas>
+          <div class="trim-dim trim-dim-left"  id="trimDimLeft"></div>
+          <div class="trim-dim trim-dim-right" id="trimDimRight"></div>
+          <div class="trim-handle trim-handle-left"  id="trimHandleLeft"></div>
+          <div class="trim-handle trim-handle-right" id="trimHandleRight"></div>
+          <div class="trim-playhead" id="trimPlayhead"></div>
+        </div>
+        <div class="trim-hint">Drag either edge to trim — only the part between the handles gets saved.</div>
+      </div>
+
+      <div class="rec-row2">
+        <div class="modal-field rec-field-icon">
+          <label>Icon</label>
+          <div class="emoji-row" id="recEmojiRow"></div>
+        </div>
+        <div class="modal-field rec-field-name">
+          <label>Name</label>
+          <input type="text" id="recName" placeholder="My Recording" maxlength="30" />
+        </div>
+      </div>
+
+      <div class="modal-actions rec-modal-actions">
+        <button class="btn-trash" id="recTrash">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          Nevermind
+        </button>
+        <div class="rec-save-group">
+          <button class="btn-confirm btn-confirm--ghost" id="recSaveMusic">🎵 Save to Musicboard</button>
+          <button class="btn-confirm" id="recSave">🔊 Save to Soundboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- YT Convert Done overlay -->
+  <div class="modal-backdrop hidden" id="ytDoneModal">
+    <div class="modal yt-done-modal">
+      <div class="yt-done-thumb-wrap">
+        <img id="ytDoneThumb" src="" alt="" class="yt-done-thumb" />
+        <div class="yt-done-thumb-overlay"></div>
+      </div>
+      <div class="yt-done-info">
+        <div class="yt-done-title" id="ytDoneTitle">Track Title</div>
+        <div class="yt-done-dur" id="ytDoneDur"></div>
+      </div>
+      <div class="modal-actions yt-done-actions">
+        <button class="btn-cancel" id="ytDoneClose">Close</button>
+        <button class="yt-done-btn yt-sb-btn" id="ytAddToSb">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          Add to Soundboard
+        </button>
+        <button class="yt-done-btn yt-music-btn" id="ytAddToMusic">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+          </svg>
+          Add to Musicboard
+        </button>
+        <button class="yt-done-btn yt-dl-btn" id="ytDownload">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Show in Folder
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fix double monitor help modal -->
+  <div class="modal-backdrop hidden" id="fixHelpModal">
+    <div class="modal">
+      <h3>Fix the Double / Echo Monitor</h3>
+      <p style="font-size:12.5px;color:var(--text2);line-height:1.6;margin-bottom:16px;">
+        Windows is echoing the cable to your headphones on top of this app's monitor.
+        The Windows <strong>Sound</strong> window just opened — do this:
+      </p>
+      <div class="setup-steps">
+        <div class="setup-step"><div class="step-num">1</div><div class="step-body">Click the <strong>Recording</strong> tab</div></div>
+        <div class="setup-step"><div class="step-num">2</div><div class="step-body">Double-click <em>CABLE Output (VB-Audio Virtual Cable)</em></div></div>
+        <div class="setup-step"><div class="step-num">3</div><div class="step-body">Go to the <strong>Listen</strong> tab</div></div>
+        <div class="setup-step"><div class="step-num">4</div><div class="step-body">Uncheck <strong>"Listen to this device"</strong> → <strong>OK</strong></div></div>
+      </div>
+      <div class="setup-tip" style="margin-top:8px;">
+        You'll still hear yourself through this app's <em>Mic Monitor</em> button — just once now, no echo.
+      </div>
+      <div class="modal-actions">
+        <button class="btn-confirm" id="fixHelpClose">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="bubbles.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

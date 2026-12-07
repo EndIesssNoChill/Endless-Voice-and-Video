@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "version": "1",
+  "title": "Welcome to Endless Voice & Video!",
+  "body": "Thanks for downloading. Here's what's packed in:",
+  "bullets": [
+    "Voice changer, soundboard & musicboard",
+    "Full video editor with transitions, FX & text",
+    "Music studio with autotune + DJ remixer",
+    "AI Text-to-Speech with thousands of voices",
+    "Photo editor & YouTube to MP3 converter"
+  ],
+  "accent": "#b466ff"
+}

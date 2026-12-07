@@ -1,0 +1,65 @@
+{
+  "name": "endless-voice-video",
+  "productName": "Endless Voice & Video",
+  "version": "1.2.0",
+  "description": "Endless Voice & Video — audio & video editor, voice changer, soundboard, TTS, remixer and photo editor",
+  "author": "Endless Suite",
+  "main": "main.js",
+  "scripts": {
+    "start": "node node_modules/electron/cli.js .",
+    "dist": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.endless.voicevideo",
+    "productName": "Endless Voice & Video",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "assets/**"
+    ],
+    "files": [
+      "**/*",
+      "!dist{,/**}",
+      "!**/*.map",
+      "!**/*.log",
+      "!*.php",
+      "!worker.js",
+      "!.claude{,/**}",
+      "!README.md",
+      "!build-installer.bat"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "endlessvoicevideo.ico"
+    },
+    "nsis": {
+      "include": "installer.nsh",
+      "oneClick": true,
+      "perMachine": true,
+      "runAfterFinish": true,
+      "installerIcon": "endlessvoicevideo.ico",
+      "uninstallerIcon": "endlessvoicevideo.ico",
+      "installerHeaderIcon": "endlessvoicevideo.ico",
+      "installerSidebar": "installerSidebar.bmp",
+      "uninstallerSidebar": "installerSidebar.bmp",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Endless Voice & Video",
+      "menuCategory": "Endless Suite",
+      "artifactName": "Endless-Voice-and-Video-Setup-${version}.${ext}"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.claude/
+*.log
+
+# Server / website backend — not part of the desktop app
+*.php
+worker.js

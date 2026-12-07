@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070312">
+<title>ENDLESS</title>
+<link rel="icon" type="image/png" href="https://i.imghippo.com/files/GPi7602xQ.PNG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap">
+<style>
+:root{
+  --bg:#070312; --bg2:#0c0620; --panel:rgba(20,10,40,0.5);
+  --pur:#a855f7; --pur2:#7c3aed; --pur-lo:#c99bff; --cy:#22d3ee; --mag:#ff3bd0;
+  --text:#efe6ff; --sub:#b9a6dd; --dim:#7c6aa0; --line:rgba(168,85,247,0.22);
+  --glow:rgba(168,85,247,0.55);
+  --font-head:'Orbitron',sans-serif; --font-body:'Rajdhani',sans-serif; --font-mono:'Share Tech Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);overflow-x:hidden}
+body{font-family:var(--font-body);background:
+   radial-gradient(120% 80% at 50% -10%,rgba(124,58,237,0.16),transparent 60%),
+   radial-gradient(100% 70% at 50% 110%,rgba(34,211,238,0.06),transparent 55%),
+   var(--bg);
+  color:var(--sub);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;min-height:100vh}
+::selection{background:var(--pur);color:#fff}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#0a0518}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--pur),var(--cy));border-radius:8px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:1px solid var(--cy);outline-offset:4px}
+
+/* ═══ VHS / HOLOGRAM OVERLAYS (fixed, cheap) ═══ */
+.scan{position:fixed;inset:0;z-index:60;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,0.16) 2px 4px);
+  mix-blend-mode:multiply;opacity:.6}
+.holo{position:fixed;inset:0;z-index:59;pointer-events:none;opacity:.05;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,var(--cy) 3px 4px,transparent 4px 7px);
+  mix-blend-mode:screen;animation:holoroll 12s linear infinite}
+@keyframes holoroll{to{background-position:0 200px}}
+.track{position:fixed;left:0;right:0;height:120px;z-index:61;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(201,155,255,0.05) 40%,rgba(255,255,255,0.06) 50%,rgba(201,155,255,0.05) 60%,transparent);
+  animation:trackroll 9s linear infinite}
+@keyframes trackroll{0%{top:-120px}100%{top:100%}}
+.grain{position:fixed;inset:-50%;z-index:58;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainmove .4s steps(2) infinite}
+@keyframes grainmove{0%{transform:translate(0,0)}50%{transform:translate(-3%,2%)}100%{transform:translate(2%,-2%)}}
+.vig{position:fixed;inset:0;z-index:57;pointer-events:none;
+  background:radial-gradient(130% 120% at 50% 45%,transparent 45%,rgba(3,0,10,0.7) 100%)}
+/* subtle horizontal chroma fringe at edges (VHS) */
+.fringe{position:fixed;inset:0;z-index:56;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+  background:linear-gradient(90deg,rgba(255,59,208,0.05),transparent 6%,transparent 94%,rgba(34,211,238,0.05))}
+
+/* floating dot grid canvas */
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+.wrap{position:relative;z-index:5}
+
+/* ═══ GLITCH TEXT ═══ */
+.glitch{position:relative;display:inline-block;color:var(--text)}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.glitch::before{color:var(--cy);left:2px;text-shadow:-1px 0 var(--cy);clip-path:inset(0 0 0 0);animation:gA 4s infinite steps(2)}
+.glitch::after{color:var(--mag);left:-2px;text-shadow:1px 0 var(--mag);animation:gB 4.6s infinite steps(2)}
+@keyframes gA{0%,94%,100%{opacity:0;transform:translate(0)}95%{opacity:.9;transform:translate(-3px,-1px)}97%{opacity:.9;transform:translate(2px,1px)}}
+@keyframes gB{0%,92%,100%{opacity:0;transform:translate(0)}93%{opacity:.9;transform:translate(3px,1px)}96%{opacity:.9;transform:translate(-2px,-1px)}}
+
+/* ═══ NAV ═══ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  height:60px;padding:0 32px;background:rgba(7,3,18,0.55);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:.3s}
+.nav.solid{background:rgba(7,3,18,0.92);box-shadow:0 1px 24px rgba(168,85,247,0.15)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:26px;height:26px;border-radius:6px;box-shadow:0 0 12px var(--glow)}
+.brand b{font-family:var(--font-head);font-weight:900;font-size:.82rem;letter-spacing:4px;color:var(--text)}
+.brand b i{color:var(--pur);font-style:normal}
+.nav-links{display:flex;align-items:center;gap:26px}
+.nav-links a{font-family:var(--font-mono);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);transition:.2s}
+.nav-links a:hover{color:var(--cy)}
+.nav-cta{color:#fff!important;padding:8px 18px;background:linear-gradient(120deg,var(--pur2),var(--pur));
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);
+  box-shadow:0 0 16px var(--glow);letter-spacing:2px!important}
+.nav-cta:hover{box-shadow:0 0 26px var(--pur)}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;position:relative}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 15px;border:1px solid var(--line);
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--cy);
+  background:rgba(34,211,238,0.05);margin-bottom:30px;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:var(--font-head);font-weight:900;font-size:clamp(3rem,14vw,10rem);line-height:.92;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:10px}
+/* holographic sheen on the title */
+.hero h1 .glitch{background:linear-gradient(180deg,#fff,var(--pur-lo) 45%,var(--pur) 75%,var(--cy));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 30px var(--glow));animation:holoflick 6s infinite}
+@keyframes holoflick{0%,96%,100%{opacity:1}97%{opacity:.7}98%{opacity:1}}
+.hero-sub{font-size:clamp(1rem,2.2vw,1.35rem);color:var(--sub);max-width:520px;margin:8px auto 0;font-weight:400;letter-spacing:.5px}
+.hero-line{font-family:var(--font-mono);font-size:.72rem;letter-spacing:2px;color:var(--cy);margin-top:22px;min-height:1.2em}
+.hero-line .cur{display:inline-block;width:8px;height:1em;background:var(--cy);vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:40px}
+.btn{font-family:var(--font-mono);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;padding:14px 30px;cursor:pointer;transition:.25s;
+  display:inline-flex;align-items:center;gap:9px}
+.btn svg{width:15px;height:15px}
+.btn-p{color:#fff;background:linear-gradient(120deg,var(--pur2),var(--pur));box-shadow:0 0 22px var(--glow);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn-p:hover{box-shadow:0 0 36px var(--pur);transform:translateY(-2px)}
+.btn-o{color:var(--sub);background:transparent;border:1px solid var(--line);
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn-o:hover{color:var(--cy);border-color:var(--cy)}
+.hero-stats{display:flex;gap:0;border:1px solid var(--line);margin-top:52px;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.hs{padding:14px 24px;border-right:1px solid var(--line);text-align:center}.hs:last-child{border:none}
+.hs b{display:block;font-family:var(--font-head);font-weight:700;font-size:1.4rem;color:var(--cy);text-shadow:0 0 12px rgba(34,211,238,.5)}
+.hs span{font-family:var(--font-mono);font-size:.54rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+
+/* ═══ SECTION ═══ */
+.section{padding:100px 32px;position:relative}
+.inner{max-width:1200px;margin:0 auto}
+.label{font-family:var(--font-mono);font-size:.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--cy);
+  margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.label::before{content:'';width:30px;height:1px;background:linear-gradient(90deg,var(--cy),transparent)}
+.title{font-family:var(--font-head);font-weight:700;font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:1px;text-transform:uppercase;color:var(--text)}
+.title span{color:var(--pur)}
+.sub{font-size:1.02rem;color:var(--sub);max-width:520px;line-height:1.6;margin-top:12px}
+.sec-head{margin-bottom:52px}
+
+/* ═══ PRODUCT GRID (holo cards) ═══ */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;display:block;padding:28px 26px;background:var(--panel);backdrop-filter:blur(10px);
+  border:1px solid var(--line);overflow:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1),border-color .28s,box-shadow .28s;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+/* holographic scanline sheen inside each card */
+.card::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:screen;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(34,211,238,0.05) 3px 4px)}
+.card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--pur);
+  box-shadow:0 0 12px var(--pur);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--pur);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 30px rgba(168,85,247,.2)}
+.card:hover::after{opacity:1}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card-id{font-family:var(--font-mono);font-size:.56rem;letter-spacing:3px;color:var(--dim);text-transform:uppercase}
+.card-flag{font-family:var(--font-mono);font-size:.54rem;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:6px;color:#3bffa6}
+.card-flag::before{content:'';width:5px;height:5px;border-radius:50%;background:#3bffa6;box-shadow:0 0 6px #3bffa6;animation:blink 1.6s infinite}
+.card[data-state="soon"] .card-flag{color:var(--cy)}
+.card[data-state="soon"] .card-flag::before{background:var(--cy);box-shadow:0 0 6px var(--cy)}
+.card-name{font-family:var(--font-head);font-weight:700;font-size:1.1rem;letter-spacing:1px;text-transform:uppercase;color:var(--text);margin-bottom:10px;line-height:1.25}
+.card-desc{font-size:.92rem;line-height:1.5;color:var(--sub);margin-bottom:18px;min-height:66px}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.card-tags span{font-family:var(--font-mono);font-size:.54rem;letter-spacing:1px;text-transform:uppercase;padding:4px 9px;
+  color:var(--sub);background:rgba(168,85,247,0.06);border:1px solid var(--line)}
+.card-go{font-family:var(--font-mono);font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--cy);
+  display:inline-flex;align-items:center;gap:7px;transition:gap .2s}
+.card:hover .card-go{gap:11px}
+.card-go svg{width:13px;height:13px}
+.card[data-state="soon"]{opacity:.82}
+.card[data-state="soon"] .card-go{color:var(--dim);pointer-events:none}
+
+/* ═══ CTA ═══ */
+.cta{max-width:1200px;margin:0 auto;padding:64px 48px;position:relative;overflow:hidden;text-align:center;
+  background:linear-gradient(120deg,rgba(124,58,237,0.12),rgba(34,211,238,0.05));border:1px solid var(--line);
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.cta h2{font-family:var(--font-head);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:1px;text-transform:uppercase;color:var(--text);margin-bottom:12px}
+.cta h2 span{color:var(--cy)}
+.cta p{color:var(--sub);max-width:520px;margin:0 auto 28px;line-height:1.6}
+
+/* ═══ FOOTER ═══ */
+.foot{border-top:1px solid var(--line);padding:34px 32px;text-align:center}
+.foot .fl{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;margin-bottom:18px;
+  font-family:var(--font-mono);font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--sub)}
+.foot .fl a:hover{color:var(--cy)}
+.foot .fc{font-family:var(--font-mono);font-size:.56rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.06s}.d2{transition-delay:.14s}.d3{transition-delay:.22s}
+.ha{opacity:0;transform:translateY(14px);animation:ha .6s cubic-bezier(.2,.9,.3,1) forwards}
+.h1{animation-delay:.1s}.h2{animation-delay:.25s}.h3{animation-delay:.4s}.h4{animation-delay:.55s}.h5{animation-delay:.7s}
+@keyframes ha{to{opacity:1;transform:none}}
+
+/* mobile dock */
+.dock{display:none}
+
+/* ═══ MOBILE ═══ */
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .nav{padding:0 18px;height:54px}
+  .hero{padding:88px 18px 60px}
+  .hero h1{font-size:clamp(2.7rem,17vw,6rem)}
+  .hero-stats{flex-wrap:wrap}
+  .hs{flex:1;min-width:40%;border-bottom:1px solid var(--line)}
+  .section{padding:64px 18px}
+  .cta{padding:44px 24px}
+  .card-desc{min-height:0}
+  .dock{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:45;background:rgba(7,3,18,0.92);
+    backdrop-filter:blur(16px);border-top:1px solid var(--line);justify-content:space-around;
+    padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+  .dock a{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;
+    font-family:var(--font-mono);font-size:.5rem;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+  .dock a svg{width:19px;height:19px}
+  .dock a.dl{color:var(--pur)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto}
+  .glitch::before,.glitch::after{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bgc" aria-hidden="true"></canvas>
+<div class="fringe" aria-hidden="true"></div>
+<div class="vig" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="holo" aria-hidden="true"></div>
+<div class="track" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<nav class="nav" id="nav">
+  <a href="#top" class="brand"><img src="https://i.imghippo.com/files/GPi7602xQ.PNG" alt="Endless"><b>END<i>LESS</i></b></a>
+  <div class="nav-links">
+    <a href="#top">Home</a>
+    <a href="#products">Products</a>
+    <a href="https://endless-engine.xyz/freedownloads.php" target="_blank" rel="noopener" class="nav-cta">Voice &amp; Video</a>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="chip ha h1"><i></i> Transmission Live // The Endless System</div>
+  <h1 class="ha h2"><span class="glitch" data-text="ENDLESS">ENDLESS</span></h1>
+  <p class="hero-sub ha h3">Everything Endless — free tools, streaming &amp; more, all in one signal.</p>
+  <p class="hero-line ha h3" id="typed"><span class="cur"></span></p>
+  <div class="hero-btns ha h4">
+    <a href="#products" class="btn btn-p">Enter System <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a href="https://endless-engine.xyz/freedownloads.php" target="_blank" rel="noopener" class="btn btn-o">Download Voice &amp; Video</a>
+  </div>
+  <div class="hero-stats ha h5">
+    <div class="hs"><b>6</b><span>Products</span></div>
+    <div class="hs"><b>5</b><span>Live</span></div>
+    <div class="hs"><b>$0</b><span>Cost</span></div>
+    <div class="hs"><b>24/7</b><span>Online</span></div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="inner">
+    <div class="sec-head rv">
+      <div class="label">// Product Signal Array</div>
+      <h2 class="title">What We <span>Offer</span></h2>
+      <p class="sub">The full Endless system — every tool and service, transmitting free.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="cta rv">
+    <h2>One system. <span>Endless</span> signal.</h2>
+    <p>Free tools that never stop transmitting. No ads, no subscriptions — just tune in.</p>
+    <a href="https://endless-engine.xyz/freedownloads.php" target="_blank" rel="noopener" class="btn btn-p" style="margin:0 auto">Get Voice &amp; Video <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="fl">
+    <a href="https://endless-engine.xyz/freedownloads.php" target="_blank" rel="noopener">Voice &amp; Video</a>
+    <a href="https://endless-engine.xyz/" target="_blank" rel="noopener">Xbox AIO</a>
+    <a href="https://endless-streaming.org" target="_blank" rel="noopener">Streaming</a>
+    <a href="https://endless-orbit.vip" target="_blank" rel="noopener">Orbit</a>
+    <a href="https://endless-engine.xyz/" target="_blank" rel="noopener">Mod Menus</a>
+  </div>
+  <div class="fc">ENDLESS // SIGNAL NOMINAL — © 2026 — ALL SYSTEMS ONLINE</div>
+</footer>
+
+</div>
+
+<!-- mobile dock -->
+<nav class="dock" aria-hidden="true">
+  <a href="#top"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Home</a>
+  <a href="#products"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Products</a>
+  <a href="https://endless-engine.xyz/freedownloads.php" target="_blank" rel="noopener" class="dl"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download</a>
+</nav>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // products (all equal)
+  var P=[
+    {n:'Endless Voice & Video',d:'Free all-in-one creator app — voice changer, soundboard, video &amp; photo editor, DJ remixer, AI TTS, AI images, screen recorder &amp; JARVIS.',t:['Voice Changer','Soundboard','Editor','AI'],flag:'LIVE',go:'Download',link:'https://endless-engine.xyz/freedownloads.php'},
+    {n:'Endless Xbox AIO',d:'The all-in-one Xbox toolkit — every Endless utility for your console in one hub.',t:['Xbox','Mod Tools','Loader'],flag:'LIVE',go:'Launch',link:'https://endless-engine.xyz/'},
+    {n:'Endless Streaming',d:'Free movies, TV &amp; live sports. No ads, no catch — just press play.',t:['Movies','Sports','No Ads'],flag:'LIVE',go:'Watch',link:'https://endless-streaming.org'},
+    {n:'Endless Orbit',d:'Your browser hub — every Endless destination orbiting one clean launch point.',t:['Browser','Hub','Always On'],flag:'LIVE',go:'Open',link:'https://endless-orbit.vip'},
+    {n:'Current Gen Mod Menus',d:'Xbox Game Pass loader — current-gen mod menus, loaded clean.',t:['Game Pass','Loader','Overlay'],flag:'LIVE',go:'Get Loader',link:'https://endless-engine.xyz/'},
+    {n:'Endless OS TV Stick',d:'The Endless operating system on a plug-in stick. Coming soon.',t:['HDMI','Portable','Plug & Play'],flag:'SOON',go:'Coming Soon',link:'#products',state:'soon'}
+  ];
+  var arrow='<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+  var grid=document.getElementById('grid');
+  grid.innerHTML=P.map(function(p,i){
+    var ext = p.link.charAt(0)!=='#';
+    return '<a class="card rv" data-state="'+(p.state||'live')+'" href="'+p.link+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+
+      '<div class="card-top"><span class="card-id">SIG 0'+(i+1)+' / 06</span><span class="card-flag">'+p.flag+'</span></div>'+
+      '<div class="card-name">'+p.n+'</div>'+
+      '<div class="card-desc">'+p.d+'</div>'+
+      '<div class="card-tags">'+p.t.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'+
+      '<span class="card-go">'+p.go+' '+arrow+'</span></a>';
+  }).join('');
+
+  // typed hero line
+  (function(){
+    var el=document.getElementById('typed'); if(!el||reduce){ if(el)el.textContent='> signal locked. welcome, operator.'; return; }
+    var cur=el.querySelector('.cur');
+    var lines=['> establishing uplink ...','> decrypting endless.sig','> signal locked. welcome, operator.'];
+    var li=0,ci=0;
+    function tick(){
+      if(li>=lines.length){ li=0;ci=0; setTimeout(tick,2600); el.textContent=''; el.appendChild(cur); return; }
+      el.textContent=lines[li].slice(0,ci); el.appendChild(cur); ci++;
+      if(ci>lines[li].length){ li++; ci=0; setTimeout(tick,1100); } else setTimeout(tick,32);
+    }
+    tick();
+  })();
+
+  // reveal
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el,i){el.classList.add('d'+((i%3)+1));io.observe(el)});
+  } else { document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')}); }
+
+  // nav solid
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('solid',scrollY>40)},{passive:true});
+
+  // canvas dot grid + drift (light, cheap)
+  (function(){
+    var c=document.getElementById('bgc'),x=c.getContext('2d'),w,h;
+    var mob=matchMedia('(max-width:860px)').matches;
+    function rs(){w=c.width=innerWidth;h=c.height=innerHeight}
+    addEventListener('resize',rs);rs();
+    var N=mob?16:34;
+    var dots=Array.from({length:N},function(){return{x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.15,vy:(Math.random()-.5)*.15,r:Math.random()*1.3+.4}});
+    function frame(){
+      x.clearRect(0,0,w,h);
+      // faint grid
+      x.strokeStyle='rgba(168,85,247,.03)';x.lineWidth=.5;
+      for(var i=0;i<w;i+=70){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}
+      for(var j=0;j<h;j+=70){x.beginPath();x.moveTo(0,j);x.lineTo(w,j);x.stroke()}
+      for(var a=0;a<dots.length;a++){for(var b=a+1;b<dots.length;b++){
+        var dx=dots[a].x-dots[b].x,dy=dots[a].y-dots[b].y,dd=Math.hypot(dx,dy);
+        if(dd<150){x.beginPath();x.moveTo(dots[a].x,dots[a].y);x.lineTo(dots[b].x,dots[b].y);
+          x.strokeStyle='rgba(34,211,238,'+(0.05*(1-dd/150))+')';x.lineWidth=.5;x.stroke()}
+      }}
+      for(var k=0;k<dots.length;k++){var d=dots[k];x.beginPath();x.arc(d.x,d.y,d.r,0,7);
+        x.fillStyle='rgba(201,155,255,.5)';x.fill();d.x+=d.vx;d.y+=d.vy;
+        if(d.x<0||d.x>w)d.vx*=-1;if(d.y<0||d.y>h)d.vy*=-1;}
+      if(!reduce) requestAnimationFrame(frame);
+    }
+    frame();
+  })();
+})();
+</script>
+</body>
+</html>
